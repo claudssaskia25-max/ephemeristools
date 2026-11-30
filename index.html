@@ -1,0 +1,2372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPHEMERIS ELECTRONICS — Tools Management 2.0</title>
+    <meta name="description" content="EPHEMERIS ELECTRONICS Inventory, Crew Deployment, Missing Tool & Damage Assessment System.">
+    <meta name="theme-color" content="#040D21">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <style>
+        :root {
+            --ephemeris-navy: #031E5C;
+            --ephemeris-azure: #0095FF;
+            --ephemeris-cyan: #00B4FF;
+            --ephemeris-bg: #040D21;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #040D21;
+            color: #F1F5F9;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(0, 149, 255, 0.35);
+            border-radius: 9999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 149, 255, 0.6);
+        }
+        .ephemeris-gradient {
+            background: linear-gradient(135deg, #031E5C 0%, #0077E6 55%, #00A3FF 100%);
+        }
+        .ephemeris-btn {
+            background: linear-gradient(135deg, #0077E6 0%, #00A3FF 100%);
+            color: #FFFFFF;
+        }
+        .ephemeris-btn:hover {
+            background: linear-gradient(135deg, #031E5C 0%, #0095FF 100%);
+        }
+        /* Light Theme Mode for Auth Screen */
+        #login-overlay.light-auth {
+            background-color: rgba(241, 245, 249, 0.96);
+        }
+        #login-overlay.light-auth #login-card {
+            background-color: #FFFFFF;
+            border-color: #CBD5E1;
+            color: #0F172A;
+        }
+        #login-overlay.light-auth #auth-title {
+            color: #031E5C;
+        }
+        #login-overlay.light-auth .auth-label {
+            color: #334155;
+        }
+        #login-overlay.light-auth .auth-input {
+            background-color: #F8FAFC;
+            border-color: #CBD5E1;
+            color: #0F172A;
+        }
+        #login-overlay.light-auth #auth-tabs-container {
+            background-color: #F1F5F9;
+            border-color: #E2E8F0;
+        }
+    </style>
+</head>
+<body class="bg-[#040D21] text-slate-100 min-h-screen flex flex-col pb-16 md:pb-0 md:pl-64 selection:bg-[#0095FF] selection:text-white">
+
+    <!-- TOAST NOTIFICATION BANNER -->
+    <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+    <!-- LOGIN SCREEN OVERLAY -->
+    <div id="login-overlay" class="fixed inset-0 bg-[#040D21]/95 backdrop-blur-md z-50 flex items-center justify-center p-4 transition-colors">
+        <div id="login-card" class="bg-[#071430] border border-[#0095FF]/30 w-full max-w-md rounded-2xl shadow-2xl shadow-[#0095FF]/10 overflow-hidden p-6 space-y-5 relative transition-all">
+            
+            <!-- Light/Night Theme Switcher Button -->
+            <button type="button" onclick="toggleAuthTheme()" id="auth-theme-toggle" class="absolute top-4 right-4 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-[#0095FF]/30 bg-[#040D21]/80 text-[#38BDF8] hover:text-white flex items-center gap-1.5 transition">
+                <i id="theme-icon" class="fa-solid fa-sun"></i>
+                <span id="theme-text">Light Mode</span>
+            </button>
+
+            <!-- EPHEMERIS ELECTRONICS BRAND LOGO -->
+            <div class="text-center space-y-2 pt-2">
+                <div class="w-24 h-16 rounded-2xl bg-white p-2 flex items-center justify-center shadow-lg shadow-[#0095FF]/20 mx-auto border border-[#0095FF]/30">
+                    <svg viewBox="0 0 240 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="ephBlueGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#0072FF"/>
+                                <stop offset="100%" stop-color="#00B4FF"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Left Dark Navy Orbit Arc & Circuit Node -->
+                        <path d="M 185 45 C 145 12, 55 25, 38 82 C 26 122, 65 135, 98 130 C 68 126, 48 110, 56 80 L 106 80" fill="none" stroke="#031E5C" stroke-width="11" stroke-linecap="round"/>
+                        <path d="M 186 46 C 142 8, 46 22, 34 82 C 24 126, 65 136, 98 130 C 70 125, 53 108, 58 76 C 65 36, 145 20, 186 46 Z" fill="#031E5C"/>
+                        <rect x="48" y="71" width="56" height="8" fill="#031E5C"/>
+                        <circle cx="106" cy="75" r="11" fill="#031E5C"/>
+                        <!-- Right Electric Azure Orbit Arc & Two Circuit Nodes -->
+                        <path d="M 35 112 C 75 152, 188 132, 206 72 C 218 30, 178 15, 138 22 C 172 24, 194 42, 184 74 C 172 114, 78 138, 35 112 Z" fill="url(#ephBlueGrad)"/>
+                        <rect x="148" y="56" width="46" height="8" fill="#0095FF"/>
+                        <circle cx="148" cy="60" r="11" fill="#0095FF"/>
+                        <rect x="122" y="88" width="66" height="8" fill="#0088FF"/>
+                        <circle cx="122" cy="92" r="11" fill="#0088FF"/>
+                    </svg>
+                </div>
+                <div>
+                    <h2 id="auth-title" class="text-xl font-extrabold text-white tracking-[0.16em] uppercase">EPHEMERIS</h2>
+                    <p class="text-[10px] font-bold tracking-[0.34em] text-[#38BDF8] uppercase">ELECTRONICS</p>
+                </div>
+                <p id="auth-subtitle" class="text-xs text-slate-400">Tools 2.0 • Inventory, Crew Deployment & Assessment</p>
+            </div>
+
+            <!-- Auth Mode Toggle Tabs (Sign In / Sign Up) -->
+            <div id="auth-tabs-container" class="flex bg-[#040D21] p-1 rounded-xl border border-[#0095FF]/25">
+                <button type="button" id="tab-signin-btn" onclick="toggleAuthMode('signin')" class="w-1/2 py-2 text-xs font-bold rounded-lg transition bg-[#0095FF]/20 text-[#38BDF8] border border-[#0095FF]/40">
+                    Sign In
+                </button>
+                <button type="button" id="tab-signup-btn" onclick="toggleAuthMode('signup')" class="w-1/2 py-2 text-xs font-bold rounded-lg transition text-slate-400 hover:text-slate-200">
+                    Create Account
+                </button>
+            </div>
+
+            <form onsubmit="handleLogin(event)" class="space-y-3.5">
+                <div id="signup-name-field" class="hidden">
+                    <label class="auth-label block text-xs font-semibold text-slate-300 mb-1">Full Name / Technician Name *</label>
+                    <input type="text" id="login-fullname" placeholder="e.g. Engr. Alex Reyes" class="auth-input w-full bg-[#040D21] border border-slate-700/80 rounded-xl px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-[#0095FF]">
+                </div>
+
+                <div>
+                    <label class="auth-label block text-xs font-semibold text-slate-300 mb-1">User Role / Account Type *</label>
+                    <select id="login-role" class="auth-input w-full bg-[#040D21] border border-slate-700/80 rounded-xl px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-[#0095FF]">
+                        <option value="Admin User (ADMIN)">Admin / Site Manager</option>
+                        <option value="Maintenance Lead (TECH)">Maintenance Supervisor</option>
+                        <option value="Field Tech Crew (FIELD)">Field Technician</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label id="username-label" class="auth-label block text-xs font-semibold text-slate-300 mb-1">Username / Email *</label>
+                    <input type="text" id="login-username" required placeholder="e.g. tech@ephemeris.com or admin" value="admin" class="auth-input w-full bg-[#040D21] border border-slate-700/80 rounded-xl px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-[#0095FF]">
+                </div>
+
+                <div>
+                    <label class="auth-label block text-xs font-semibold text-slate-300 mb-1">Password *</label>
+                    <input type="password" id="login-password" required value="••••••••" class="auth-input w-full bg-[#040D21] border border-slate-700/80 rounded-xl px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-[#0095FF]">
+                </div>
+
+                <div id="signup-confirm-field" class="hidden">
+                    <label class="auth-label block text-xs font-semibold text-slate-300 mb-1">Confirm Password *</label>
+                    <input type="password" id="login-confirm-password" placeholder="••••••••" class="auth-input w-full bg-[#040D21] border border-slate-700/80 rounded-xl px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-[#0095FF]">
+                </div>
+
+                <button type="submit" id="auth-submit-btn" class="w-full ephemeris-btn font-bold py-3 rounded-xl text-xs transition shadow-lg shadow-[#0095FF]/25">
+                    Sign In to Portal
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sidebar / Navigation -->
+    <aside id="sidebar" class="fixed top-0 left-0 h-full w-64 bg-[#030A1A] border-r border-[#0095FF]/20 z-40 hidden md:flex flex-col justify-between">
+        <div>
+            <!-- Header Logo -->
+            <div class="p-4 border-b border-[#0095FF]/20 flex items-center justify-between">
+                <div class="flex items-center space-x-2.5 overflow-hidden">
+                    <div class="w-11 h-9 rounded-xl bg-white p-1 flex items-center justify-center shadow-md shadow-[#0095FF]/20 flex-shrink-0">
+                        <svg viewBox="0 0 240 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M 186 46 C 142 8, 46 22, 34 82 C 24 126, 65 136, 98 130 C 70 125, 53 108, 58 76 C 65 36, 145 20, 186 46 Z" fill="#031E5C"/>
+                            <rect x="48" y="71" width="56" height="8" fill="#031E5C"/>
+                            <circle cx="106" cy="75" r="11" fill="#031E5C"/>
+                            <path d="M 35 112 C 75 152, 188 132, 206 72 C 218 30, 178 15, 138 22 C 172 24, 194 42, 184 74 C 172 114, 78 138, 35 112 Z" fill="#0095FF"/>
+                            <rect x="148" y="56" width="46" height="8" fill="#0095FF"/>
+                            <circle cx="148" cy="60" r="11" fill="#0095FF"/>
+                            <rect x="122" y="88" width="66" height="8" fill="#0088FF"/>
+                            <circle cx="122" cy="92" r="11" fill="#0088FF"/>
+                        </svg>
+                    </div>
+                    <div class="overflow-hidden">
+                        <h1 class="font-extrabold text-xs tracking-[0.12em] text-white uppercase truncate">EPHEMERIS</h1>
+                        <p class="text-[9px] text-[#38BDF8] font-bold tracking-[0.2em] uppercase truncate">ELECTRONICS</p>
+                        <p class="text-[9px] text-slate-400 font-medium">Tools 2.0 Tracker</p>
+                    </div>
+                </div>
+                <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[9px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 flex-shrink-0">
+                    <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span> DB
+                </span>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="p-4 space-y-1.5">
+                <button onclick="switchTab('home')" id="nav-home" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm transition text-[#38BDF8] bg-[#0095FF]/15 border border-[#0095FF]/35">
+                    <i class="fa-solid fa-house w-5"></i>
+                    <span>Dashboard / Home</span>
+                </button>
+                <button onclick="switchTab('tools')" id="nav-tools" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm transition text-slate-400 hover:bg-[#071430] hover:text-slate-200">
+                    <i class="fa-solid fa-screwdriver-wrench w-5"></i>
+                    <span>Tools Inventory</span>
+                </button>
+                <button onclick="switchTab('deploy')" id="nav-deploy" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm transition text-slate-400 hover:bg-[#071430] hover:text-slate-200">
+                    <i class="fa-solid fa-truck-ramp-box w-5"></i>
+                    <span>Site Deployments</span>
+                </button>
+                <button onclick="switchTab('reports')" id="nav-reports" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm transition text-slate-400 hover:bg-[#071430] hover:text-slate-200">
+                    <i class="fa-solid fa-chart-pie w-5"></i>
+                    <span>Reports & Analytics</span>
+                </button>
+            </nav>
+        </div>
+
+        <div class="p-4 border-t border-[#0095FF]/20">
+            <div class="bg-[#071430] p-3 rounded-xl border border-[#0095FF]/25 flex items-center justify-between">
+                <div class="flex items-center space-x-3 overflow-hidden">
+                    <div class="w-8 h-8 rounded-full bg-[#031E5C] border border-[#0095FF]/40 flex items-center justify-center font-bold text-[#38BDF8] text-xs flex-shrink-0" id="user-avatar">
+                        AD
+                    </div>
+                    <div class="overflow-hidden">
+                        <p class="text-xs font-semibold text-slate-200 truncate" id="user-display-name">Admin User</p>
+                        <p class="text-[10px] text-slate-400 truncate" id="user-display-role">Site Supervisor</p>
+                    </div>
+                </div>
+                <button onclick="logout()" class="text-slate-400 hover:text-rose-400 text-xs p-1.5" title="Sign Out">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-[#030A1A]/95 backdrop-blur-md border-t border-[#0095FF]/25 z-50 flex justify-around items-center py-2 px-3">
+        <button onclick="switchTab('home')" id="mob-nav-home" class="flex flex-col items-center text-[#38BDF8]">
+            <i class="fa-solid fa-house text-lg"></i>
+            <span class="text-[10px] mt-0.5 font-semibold">Home</span>
+        </button>
+        <button onclick="switchTab('tools')" id="mob-nav-tools" class="flex flex-col items-center text-slate-400">
+            <i class="fa-solid fa-screwdriver-wrench text-lg"></i>
+            <span class="text-[10px] mt-0.5">Tools</span>
+        </button>
+        <button onclick="switchTab('deploy')" id="mob-nav-deploy" class="flex flex-col items-center text-slate-400">
+            <i class="fa-solid fa-truck-ramp-box text-lg"></i>
+            <span class="text-[10px] mt-0.5">Deploy</span>
+        </button>
+        <button onclick="switchTab('reports')" id="mob-nav-reports" class="flex flex-col items-center text-slate-400">
+            <i class="fa-solid fa-chart-pie text-lg"></i>
+            <span class="text-[10px] mt-0.5">Reports</span>
+        </button>
+    </nav>
+
+    <!-- Top Header Bar -->
+    <header class="bg-[#030A1A]/80 backdrop-blur border-b border-[#0095FF]/20 sticky top-0 z-30 px-4 py-3 flex justify-between items-center">
+        <div class="flex items-center space-x-2.5">
+            <div class="md:hidden flex items-center gap-2">
+                <div class="w-8 h-6 rounded-md bg-white p-0.5 flex items-center justify-center">
+                    <svg viewBox="0 0 240 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 186 46 C 142 8, 46 22, 34 82 C 24 126, 65 136, 98 130 C 70 125, 53 108, 58 76 C 65 36, 145 20, 186 46 Z" fill="#031E5C"/>
+                        <rect x="48" y="71" width="56" height="8" fill="#031E5C"/>
+                        <circle cx="106" cy="75" r="11" fill="#031E5C"/>
+                        <path d="M 35 112 C 75 152, 188 132, 206 72 C 218 30, 178 15, 138 22 C 172 24, 194 42, 184 74 C 172 114, 78 138, 35 112 Z" fill="#0095FF"/>
+                        <rect x="148" y="56" width="46" height="8" fill="#0095FF"/>
+                        <circle cx="148" cy="60" r="11" fill="#0095FF"/>
+                        <rect x="122" y="88" width="66" height="8" fill="#0088FF"/>
+                        <circle cx="122" cy="92" r="11" fill="#0088FF"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-extrabold text-xs tracking-wider text-white block leading-none">EPHEMERIS</span>
+                    <span class="text-[8px] font-bold tracking-[0.2em] text-[#38BDF8] block">TOOLS 2.0</span>
+                </div>
+            </div>
+            <div id="page-title" class="hidden md:block font-semibold text-slate-200 text-sm">
+                Dashboard Overview
+            </div>
+        </div>
+        <div class="flex items-center space-x-1.5 sm:space-x-2">
+            <button onclick="openMissingReportModal()" class="bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 border border-purple-500/40 text-xs font-semibold px-2.5 sm:px-3 py-2 rounded-lg transition flex items-center gap-1.5">
+                <i class="fa-solid fa-magnifying-glass-minus"></i>
+                <span class="hidden sm:inline">Report</span>
+                <span>Missing</span>
+            </button>
+            <button onclick="openDamageReportModal()" class="bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/40 text-xs font-semibold px-2.5 sm:px-3 py-2 rounded-lg transition flex items-center gap-1.5">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span class="hidden sm:inline">Report</span>
+                <span>Damage</span>
+            </button>
+            <button onclick="openAddToolModal()" class="ephemeris-btn text-xs font-bold px-2.5 sm:px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow-lg shadow-[#0095FF]/20">
+                <i class="fa-solid fa-plus"></i>
+                <span>Add Tool</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="p-4 md:p-6 max-w-7xl w-full mx-auto flex-1">
+
+        <!-- VIEW 1: HOME TAB -->
+        <section id="tab-home" class="tab-content space-y-6">
+            <!-- Deployment Quick Action Banner -->
+            <div class="bg-gradient-to-r from-[#031E5C]/80 via-[#0095FF]/15 to-[#071430] border border-[#0095FF]/35 rounded-2xl p-5 md:p-6 shadow-xl relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#0095FF]/15 border border-[#0095FF]/30 text-[#38BDF8] text-[10px] font-bold tracking-wider uppercase mb-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#0095FF]"></span> EPHEMERIS FIELD OPERATIONS
+                    </div>
+                    <h2 class="text-xl md:text-2xl font-bold text-white mb-2">Send tools to a site</h2>
+                    <p class="text-slate-300 text-xs md:text-sm mb-4">Complete the 4-step dispatch checklist: Job Info, Tool Selection, Mandatory Photo Proof, & Crew Sign-out.</p>
+                    
+                    <!-- 4 Steps Indicators -->
+                    <div class="grid grid-cols-4 gap-2 mb-5">
+                        <div class="bg-[#040D21]/80 border border-[#0095FF]/25 p-2 rounded-lg text-center">
+                            <span class="text-[#38BDF8] font-bold text-xs">1</span>
+                            <p class="text-[10px] text-slate-300 font-medium truncate">Job Info</p>
+                        </div>
+                        <div class="bg-[#040D21]/80 border border-[#0095FF]/25 p-2 rounded-lg text-center">
+                            <span class="text-[#38BDF8] font-bold text-xs">2</span>
+                            <p class="text-[10px] text-slate-300 font-medium truncate">Tool Pick</p>
+                        </div>
+                        <div class="bg-[#040D21]/80 border border-[#0095FF]/25 p-2 rounded-lg text-center">
+                            <span class="text-[#38BDF8] font-bold text-xs">3</span>
+                            <p class="text-[10px] text-slate-300 font-medium truncate">Photo Proof</p>
+                        </div>
+                        <div class="bg-[#040D21]/80 border border-[#0095FF]/25 p-2 rounded-lg text-center">
+                            <span class="text-[#38BDF8] font-bold text-xs">4</span>
+                            <p class="text-[10px] text-slate-300 font-medium truncate">Sign Out</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="switchTab('deploy')" class="ephemeris-btn font-bold text-sm px-5 py-3 rounded-xl shadow-lg shadow-[#0095FF]/25 transition flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-truck-fast"></i>
+                            <span>Deploy tools to a site</span>
+                        </button>
+                        <button onclick="openDamageReportModal()" class="bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 font-semibold text-sm px-4 py-3 rounded-xl transition flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>Report Damage</span>
+                        </button>
+                        <button onclick="openMissingReportModal()" class="bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/40 font-semibold text-sm px-4 py-3 rounded-xl transition flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-magnifying-glass-minus"></i>
+                            <span>Report Missing</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Summary Metric Cards -->
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
+                <div class="bg-[#071430] border border-[#0095FF]/20 p-4 rounded-xl">
+                    <p class="text-2xl md:text-3xl font-extrabold text-white" id="stat-total">0</p>
+                    <p class="text-[11px] text-slate-400 font-medium mt-1">Total Tools</p>
+                </div>
+                <div class="bg-[#071430] border border-[#0095FF]/20 p-4 rounded-xl">
+                    <p class="text-2xl md:text-3xl font-extrabold text-[#38BDF8]" id="stat-seta">0</p>
+                    <p class="text-[11px] text-slate-400 font-medium mt-1">Set A Units</p>
+                </div>
+                <div class="bg-[#071430] border border-[#0095FF]/20 p-4 rounded-xl">
+                    <p class="text-2xl md:text-3xl font-extrabold text-indigo-400" id="stat-setb">0</p>
+                    <p class="text-[11px] text-slate-400 font-medium mt-1">Set B Units</p>
+                </div>
+                <div class="bg-[#071430] border border-[#0095FF]/20 p-4 rounded-xl">
+                    <p class="text-2xl md:text-3xl font-extrabold text-emerald-400" id="stat-onsite">0</p>
+                    <p class="text-[11px] text-slate-400 font-medium mt-1">On Site</p>
+                </div>
+                <div class="bg-[#071430] border border-[#0095FF]/20 p-4 rounded-xl">
+                    <p class="text-2xl md:text-3xl font-extrabold text-rose-400" id="stat-repair">0</p>
+                    <p class="text-[11px] text-slate-400 font-medium mt-1">In Repair / Damaged</p>
+                </div>
+                <div class="bg-[#071430] border border-purple-500/40 p-4 rounded-xl cursor-pointer hover:bg-[#0B1D42] transition" onclick="jumpToMissingTools()">
+                    <p class="text-2xl md:text-3xl font-extrabold text-purple-400" id="stat-missing">0</p>
+                    <p class="text-[11px] text-purple-300 font-medium mt-1">Missing / Gap</p>
+                </div>
+                <div class="bg-[#071430] border border-[#0095FF]/20 p-4 rounded-xl">
+                    <p class="text-2xl md:text-3xl font-extrabold text-cyan-300" id="stat-tobuy">0</p>
+                    <p class="text-[11px] text-slate-400 font-medium mt-1">To Buy / Replace</p>
+                </div>
+            </div>
+
+            <!-- Maintenance Alert, Missing Gap & Procurement Banners -->
+            <div class="space-y-3">
+                <div id="home-missing-banner" class="hidden bg-purple-500/15 border border-purple-500/40 p-4 rounded-xl flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <span class="text-xl">🔍</span>
+                        <div>
+                            <p class="text-xs font-bold text-purple-300" id="home-alert-missing">0 tools reported missing or unaccounted.</p>
+                            <p class="text-[10px] text-slate-400">Verify last site custody, mark found, or queue replacement</p>
+                        </div>
+                    </div>
+                    <button onclick="jumpToMissingTools()" class="text-purple-300 font-bold text-xs underline hover:text-purple-200">Resolve gaps</button>
+                </div>
+
+                <div class="bg-[#0095FF]/10 border border-[#0095FF]/30 p-4 rounded-xl flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <span class="text-xl">🛠️</span>
+                        <div>
+                            <p class="text-xs font-bold text-[#38BDF8]" id="home-alert-repair">0 tools need repair or service.</p>
+                            <p class="text-[10px] text-slate-400">Review inspection notes & photos</p>
+                        </div>
+                    </div>
+                    <button onclick="switchTab('tools')" class="text-[#38BDF8] font-bold text-xs underline hover:text-white">Open list</button>
+                </div>
+
+                <div class="bg-indigo-500/10 border border-indigo-500/30 p-4 rounded-xl flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <span class="text-xl">🛒</span>
+                        <div>
+                            <p class="text-xs font-bold text-indigo-300" id="home-alert-buy">0 items on the buy list.</p>
+                            <p class="text-[10px] text-slate-400">Replacements needed for damaged & missing gear</p>
+                        </div>
+                    </div>
+                    <button onclick="switchTab('reports')" class="text-indigo-300 font-bold text-xs underline hover:text-white">View buy list</button>
+                </div>
+            </div>
+
+            <!-- Dashboard Timeline / Recent Activity -->
+            <div class="bg-[#071430] border border-[#0095FF]/20 rounded-2xl p-5 space-y-4">
+                <h3 class="font-bold text-sm text-slate-200 flex items-center gap-2">
+                    <i class="fa-solid fa-clock-rotate-left text-[#0095FF]"></i>
+                    Recent Audit, Missing & Damage Log Timeline
+                </h3>
+                <div class="space-y-3 text-xs" id="recent-activity-list">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: TOOLS INVENTORY TAB -->
+        <section id="tab-tools" class="tab-content hidden space-y-5">
+            <!-- Active Missing Tools Gap Resolution Panel -->
+            <div id="missing-tools-panel" class="hidden bg-purple-950/30 border border-purple-500/40 rounded-2xl p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-500/20 pb-3">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-purple-300">
+                            <i class="fa-solid fa-magnifying-glass-minus"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-bold text-purple-200 uppercase tracking-wider">Missing Tools & Set Gap Tracker</h3>
+                            <p class="text-[11px] text-slate-400">Reconcile unaccounted tools, restore recovered items, or push to procurement</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="copyMissingGapReport()" class="bg-[#040D21] hover:bg-slate-900 text-purple-300 border border-purple-500/30 text-[11px] font-semibold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-copy"></i> Copy Gap Report
+                        </button>
+                        <button onclick="openMissingReportModal()" class="bg-purple-500 hover:bg-purple-600 text-slate-950 text-[11px] font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i> Log Missing
+                        </button>
+                    </div>
+                </div>
+                <div id="missing-tools-list" class="space-y-2">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Search & Filter Controls -->
+            <div class="flex flex-col md:flex-row gap-3 items-center justify-between bg-[#071430] border border-[#0095FF]/20 p-4 rounded-xl">
+                <div class="w-full md:w-72 relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-500 text-xs"></i>
+                    <input type="text" id="tool-search" oninput="renderToolsList()" placeholder="Search tools..." class="w-full bg-[#040D21] border border-slate-700/80 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-[#0095FF]">
+                </div>
+                <div class="flex flex-wrap gap-2 w-full md:w-auto items-center">
+                    <select id="filter-set" onchange="renderToolsList()" class="bg-[#040D21] border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-slate-300 focus:outline-none focus:border-[#0095FF]">
+                        <option value="ALL">All Sets</option>
+                        <option value="Set A">Set A Operational</option>
+                        <option value="Set B">Set B Operational</option>
+                        <option value="Maintenance">Maintenance & Repair</option>
+                        <option value="Unassigned">Unassigned / Depot</option>
+                    </select>
+                    <select id="filter-status" onchange="renderToolsList()" class="bg-[#040D21] border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-slate-300 focus:outline-none focus:border-[#0095FF]">
+                        <option value="ALL">All Conditions</option>
+                        <option value="Operational">Operational</option>
+                        <option value="Maintenance">In Service / Maintenance</option>
+                        <option value="Broken">Damaged / Broken</option>
+                        <option value="Missing">Missing / Unaccounted</option>
+                    </select>
+
+                    <!-- Excel Import / Export Action Buttons -->
+                    <div class="flex items-center space-x-1.5 ml-auto md:ml-2">
+                        <label title="Import Inventory from Excel (.xlsx)" class="bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-excel"></i>
+                            <span>Import Excel</span>
+                            <input type="file" id="excel-import-input" accept=".xlsx, .xls" onchange="importToolsFromExcel(event)" class="hidden">
+                        </label>
+                        <button onclick="exportToolsToExcel()" title="Export Inventory to Excel (.xlsx)" class="bg-[#040D21] hover:bg-slate-900 text-slate-200 border border-[#0095FF]/30 text-xs font-semibold px-3 py-2 rounded-xl transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-export text-[#38BDF8]"></i>
+                            <span>Export Excel</span>
+                        </button>
+                        <button onclick="downloadExcelTemplate()" title="Download Excel Sample Template" aria-label="Download Excel Sample Template" class="text-slate-400 hover:text-white text-xs p-2 rounded-xl border border-slate-800 bg-[#040D21]">
+                            <i class="fa-solid fa-circle-question"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tools List Table / Cards -->
+            <div class="bg-[#071430] border border-[#0095FF]/20 rounded-2xl overflow-hidden">
+                <div class="p-4 border-b border-[#0095FF]/20 flex justify-between items-center bg-[#030A1A]">
+                    <h3 class="font-bold text-xs text-slate-200 tracking-wider uppercase" id="tools-count-header">Tools Inventory List</h3>
+                    <span class="text-[10px] text-slate-400">Click tool for damage/missing assessments & timeline</span>
+                </div>
+                <div class="divide-y divide-slate-800/80" id="tools-container">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: SITE DEPLOYMENTS TAB -->
+        <section id="tab-deploy" class="tab-content hidden space-y-5">
+            <div class="bg-[#071430] border border-[#0095FF]/20 rounded-2xl p-6 space-y-6">
+                <div class="border-b border-[#0095FF]/20 pb-4 flex flex-col md:flex-row md:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-bold text-base text-white">New Site Deployment Dispatch</h3>
+                        <p class="text-xs text-slate-400 mt-1">Assign full tool packages or pick individual tools and capture staging photo before checkout.</p>
+                    </div>
+                    <span class="text-xs bg-[#0095FF]/15 text-[#38BDF8] border border-[#0095FF]/35 font-semibold px-3 py-1 rounded-lg w-fit">
+                        <i class="fa-solid fa-clock-rotate-left mr-1"></i> Active History Tracking
+                    </span>
+                </div>
+
+                <!-- Form for New Deployment -->
+                <form id="deploy-form" onsubmit="handleDispatchSubmit(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Job Site Name / Location *</label>
+                            <input type="text" id="deploy-site-name" required placeholder="e.g. Ephemeris Solar Substation - Cavite" class="w-full bg-[#040D21] border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-[#0095FF]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Assigned Crew Lead *</label>
+                            <input type="text" id="deploy-crew-lead" required placeholder="e.g. Engr. Mark Santos" class="w-full bg-[#040D21] border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-[#0095FF]">
+                        </div>
+                    </div>
+
+                    <!-- Dispatch Mode Switcher (Package vs Individual) -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Deployment Mode *</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="border border-slate-700 bg-[#040D21] p-3 rounded-xl flex items-center space-x-3 cursor-pointer hover:border-[#0095FF]/60">
+                                <input type="radio" name="deploy-mode" value="Package" checked onchange="toggleDeployMode('Package')" class="text-[#0095FF] focus:ring-[#0095FF]">
+                                <div>
+                                    <p class="text-xs font-bold text-slate-200">Full Set Package</p>
+                                    <p class="text-[10px] text-slate-400">Deploy entire Set A or Set B</p>
+                                </div>
+                            </label>
+                            <label class="border border-slate-700 bg-[#040D21] p-3 rounded-xl flex items-center space-x-3 cursor-pointer hover:border-[#0095FF]/60">
+                                <input type="radio" name="deploy-mode" value="Individual" onchange="toggleDeployMode('Individual')" class="text-[#0095FF] focus:ring-[#0095FF]">
+                                <div>
+                                    <p class="text-xs font-bold text-slate-200">Individual Tool Pick</p>
+                                    <p class="text-[10px] text-slate-400">Custom tools selection</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Package Selector Block -->
+                    <div id="deploy-package-selector" class="space-y-2">
+                        <label class="block text-xs font-semibold text-slate-300">Select Set Package *</label>
+                        <select id="deploy-set-select" onchange="checkSelectedSetGaps()" class="w-full bg-[#040D21] border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-[#0095FF]">
+                            <option value="Set A">Set A Operational Package</option>
+                            <option value="Set B">Set B Operational Package</option>
+                        </select>
+                        <div id="deploy-set-gap-warning" class="hidden bg-purple-500/15 border border-purple-500/40 rounded-xl p-3 text-xs text-purple-200 flex items-center justify-between gap-2">
+                            <span id="deploy-set-gap-text"><i class="fa-solid fa-triangle-exclamation text-purple-400 mr-1.5"></i>Warning: This set currently has missing tools.</span>
+                            <button type="button" onclick="jumpToMissingTools()" class="underline font-bold text-purple-300 whitespace-nowrap">View Gaps</button>
+                        </div>
+                    </div>
+
+                    <!-- Individual Tools Selection Container -->
+                    <div id="deploy-individual-selector" class="hidden space-y-3 bg-[#040D21]/80 border border-slate-800 p-4 rounded-xl">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-200">Pick Operational Tools</span>
+                            <span id="individual-selected-count" class="text-[10px] bg-[#0095FF]/20 text-[#38BDF8] px-2 py-0.5 rounded-full border border-[#0095FF]/35">0 selected</span>
+                        </div>
+
+                        <!-- Search Bar inside Individual Tools -->
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-500 text-xs"></i>
+                            <input type="text" id="individual-tool-search" oninput="renderIndividualPicker()" placeholder="Search tools to include..." class="w-full bg-[#071430] border border-slate-700/80 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-[#0095FF]">
+                        </div>
+
+                        <!-- Scrollable Checkbox Picker List -->
+                        <div class="max-h-60 overflow-y-auto custom-scrollbar border border-slate-800 rounded-xl divide-y divide-slate-800" id="individual-picker-list">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Mandatory Pre-Deployment Photo Verification -->
+                    <div class="space-y-2 bg-[#040D21]/80 border border-[#0095FF]/25 p-4 rounded-xl">
+                        <div class="flex items-center justify-between">
+                            <label class="block text-xs font-semibold text-slate-200">
+                                <i class="fa-solid fa-camera text-[#38BDF8] mr-1.5"></i>Pre-Deployment Tool Staging Photo *
+                            </label>
+                            <span id="deploy-photo-badge" class="text-[10px] bg-rose-500/15 text-rose-400 border border-rose-500/30 px-2 py-0.5 rounded-full font-semibold">Required</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400">Capture or upload a clear photo of the staged tool kit/items before dispatch to verify baseline count and condition.</p>
+
+                        <div id="deploy-photo-dropzone" class="border-2 border-dashed border-slate-700 hover:border-[#0095FF]/70 rounded-xl p-4 text-center cursor-pointer relative bg-[#071430]/60 transition">
+                            <input type="file" id="deploy-photo-input" accept="image/*" capture="environment" onchange="previewDeploymentPhoto(event)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                            <div id="deploy-photo-placeholder" class="space-y-1.5 py-2">
+                                <div class="w-10 h-10 rounded-full bg-[#0095FF]/15 border border-[#0095FF]/35 flex items-center justify-center text-[#38BDF8] mx-auto">
+                                    <i class="fa-solid fa-camera text-base"></i>
+                                </div>
+                                <p class="text-xs text-slate-200 font-semibold">Tap to Take Photo or Upload Image</p>
+                                <p class="text-[10px] text-slate-500">PNG, JPG, WEBP • Mandatory before dispatch</p>
+                            </div>
+                            <div id="deploy-photo-preview-wrap" class="hidden relative z-20 space-y-2">
+                                <img id="deploy-photo-preview" alt="Pre-deployment staging photo" class="max-h-48 mx-auto rounded-lg object-cover border border-[#0095FF]/40 shadow-lg">
+                                <div class="flex items-center justify-center gap-2">
+                                    <span id="deploy-photo-filename" class="text-[11px] text-emerald-400 font-medium truncate max-w-[200px]">photo_verified.jpg</span>
+                                    <button type="button" onclick="clearDeploymentPhoto(event)" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 text-[10px] font-semibold">
+                                        <i class="fa-solid fa-trash-can mr-1"></i>Retake / Remove
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit" id="deploy-submit-btn" class="w-full md:w-auto ephemeris-btn font-bold px-6 py-3 rounded-xl shadow-lg shadow-[#0095FF]/25 transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Confirm & Dispatch to Site</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Deployment History Log List -->
+            <div class="bg-[#071430] border border-[#0095FF]/20 rounded-2xl p-6 space-y-4">
+                <h3 class="font-bold text-base text-white flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-[#0095FF]"></i>
+                    Deployment History & Active Sites Tracker
+                </h3>
+                <div class="space-y-3" id="deployment-history-container">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 4: REPORTS & ANALYTICS TAB -->
+        <section id="tab-reports" class="tab-content hidden space-y-6">
+            <!-- Analytics Summary Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-[#071430] border border-[#0095FF]/20 rounded-2xl p-5 space-y-3">
+                    <h3 class="font-bold text-xs text-slate-200 tracking-wider uppercase flex items-center justify-between">
+                        <span>Equipment Condition Distribution</span>
+                        <i class="fa-solid fa-chart-pie text-[#0095FF]"></i>
+                    </h3>
+                    <div class="h-48 relative">
+                        <canvas id="conditionChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-[#071430] border border-[#0095FF]/20 rounded-2xl p-5 space-y-3">
+                    <h3 class="font-bold text-xs text-slate-200 tracking-wider uppercase flex items-center justify-between">
+                        <span>Set Allocation & Storage Breakdown</span>
+                        <i class="fa-solid fa-chart-bar text-[#0095FF]"></i>
+                    </h3>
+                    <div class="h-48 relative">
+                        <canvas id="setChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SITE DEPLOYMENT SUMMARY REPORT SECTION -->
+            <div class="bg-[#071430] border border-[#0095FF]/20 rounded-2xl p-5 space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#0095FF]/20 pb-3">
+                    <div>
+                        <h3 class="font-bold text-sm text-slate-100 flex items-center gap-2 tracking-wide">
+                            <i class="fa-solid fa-truck-ramp-box text-[#0095FF]"></i>
+                            Site Deployment & Dispatch Summary Report
+                        </h3>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Comprehensive audit breakdown of tool dispatches, site allocations, and field crew status</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="exportDeploymentReportExcel()" class="bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-semibold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-file-excel text-sm"></i>
+                            <span>Export Deployments (Excel)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KPI Metric Highlights -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="bg-[#040D21] border border-slate-800 p-4 rounded-xl flex items-center justify-between shadow-inner">
+                        <div>
+                            <p class="text-[11px] text-slate-400 font-medium uppercase tracking-wider">Total Dispatches</p>
+                            <p class="text-2xl font-extrabold text-white mt-1" id="rep-total-dispatches">0</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-[#071430] border border-slate-800 flex items-center justify-center text-slate-400">
+                            <i class="fa-solid fa-clipboard-list text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="bg-[#040D21] border border-slate-800 p-4 rounded-xl flex items-center justify-between shadow-inner">
+                        <div>
+                            <p class="text-[11px] text-slate-400 font-medium uppercase tracking-wider">Active Field Sites</p>
+                            <p class="text-2xl font-extrabold text-[#38BDF8] mt-1" id="rep-active-sites">0</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-[#0095FF]/15 border border-[#0095FF]/30 flex items-center justify-center text-[#38BDF8]">
+                            <i class="fa-solid fa-location-dot text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="bg-[#040D21] border border-slate-800 p-4 rounded-xl flex items-center justify-between shadow-inner">
+                        <div>
+                            <p class="text-[11px] text-slate-400 font-medium uppercase tracking-wider">Dispatched Equipment</p>
+                            <p class="text-2xl font-extrabold text-emerald-400 mt-1" id="rep-dispatched-tools">0</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+                            <i class="fa-solid fa-boxes-packing text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Readable Summary Data Table -->
+                <div class="overflow-x-auto rounded-xl border border-slate-800">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-[#030A1A] text-slate-400 uppercase text-[10px] font-bold border-b border-slate-800 tracking-wider">
+                            <tr>
+                                <th class="p-3.5">Job Site & Dispatch ID</th>
+                                <th class="p-3.5">Crew Lead</th>
+                                <th class="p-3.5">Dispatch Date</th>
+                                <th class="p-3.5">Package Type</th>
+                                <th class="p-3.5">Equipment Manifest</th>
+                                <th class="p-3.5 text-center">Items Qty</th>
+                                <th class="p-3.5 text-right">Site Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="deployment-report-table-body" class="divide-y divide-slate-800/80 bg-[#040D21]/60">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- MISSING TOOLS AUDIT LOG REPORT -->
+            <div class="bg-[#071430] border border-purple-500/35 rounded-2xl p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                    <div>
+                        <h3 class="font-bold text-sm text-purple-200 flex items-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass-minus text-purple-400"></i>
+                            Missing Tools & Unaccounted Inventory Report
+                        </h3>
+                        <p class="text-[10px] text-slate-400">Audit trail of missing items, last site custody, and replacement status</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="copyMissingGapReport()" class="bg-[#040D21] hover:bg-slate-900 text-purple-300 border border-purple-500/30 text-xs font-semibold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-copy"></i>
+                            <span>Copy Report</span>
+                        </button>
+                        <button onclick="openMissingReportModal()" class="bg-purple-500 hover:bg-purple-600 text-slate-950 text-xs font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Report Missing</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto rounded-xl border border-slate-800">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-[#030A1A] text-slate-400 uppercase text-[10px] font-bold">
+                            <tr>
+                                <th class="p-3">Tool Name & Set</th>
+                                <th class="p-3 text-center">Missing Qty</th>
+                                <th class="p-3">Last Site / Crew Custody</th>
+                                <th class="p-3">Incident Notes</th>
+                                <th class="p-3 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="missing-report-table-body" class="divide-y divide-slate-800/80 bg-[#040D21]/60">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PROCUREMENT / BUY LIST SECTION -->
+            <div class="bg-[#071430] border border-[#0095FF]/20 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-[#0095FF]/20 pb-3">
+                    <div>
+                        <h3 class="font-bold text-sm text-slate-200 flex items-center gap-2">
+                            <i class="fa-solid fa-cart-shopping text-[#38BDF8]"></i>
+                            Procurement & Replacement Buy List
+                        </h3>
+                        <p class="text-[10px] text-slate-400">Required replacements generated from damage & missing tool reports</p>
+                    </div>
+                    <button onclick="exportBuyList()" class="bg-[#040D21] hover:bg-slate-900 text-slate-200 border border-[#0095FF]/30 text-xs font-semibold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-download text-[#38BDF8]"></i>
+                        <span>Export CSV</span>
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-[#030A1A] text-slate-400 uppercase text-[10px] font-bold">
+                            <tr>
+                                <th class="p-3">Tool Name</th>
+                                <th class="p-3 text-center">Qty</th>
+                                <th class="p-3">Reason / Assessment</th>
+                                <th class="p-3 text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="procurement-table-body" class="divide-y divide-slate-800/80">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- REPORT MISSING TOOL MODAL -->
+    <div id="missing-report-modal" class="fixed inset-0 bg-[#040D21]/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-[#071430] border border-purple-500/40 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+            <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-[#030A1A]">
+                <div class="flex items-center space-x-2 text-purple-400">
+                    <i class="fa-solid fa-magnifying-glass-minus text-lg"></i>
+                    <h3 class="font-bold text-sm text-slate-100">Report Missing / Unaccounted Tool</h3>
+                </div>
+                <button onclick="closeMissingReportModal()" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form id="missing-report-form" onsubmit="handleMissingReportSubmit(event)" class="p-5 overflow-y-auto custom-scrollbar space-y-4 flex-1">
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Select Missing Tool *</label>
+                    <select id="missing-tool-select" required onchange="syncMissingMaxQty()" class="w-full bg-[#040D21] border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-purple-500">
+                        <!-- Populated via JS -->
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Missing Quantity *</label>
+                        <input type="number" id="missing-qty" min="1" value="1" required class="w-full bg-[#040D21] border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-purple-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Last Known Location / Site *</label>
+                        <input type="text" id="missing-site" required placeholder="e.g. Solar Site Delta / Truck 2" class="w-full bg-[#040D21] border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-purple-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Last Assigned Crew / Tech</label>
+                        <input type="text" id="missing-crew" placeholder="e.g. Engr. Alex Reyes" class="w-full bg-[#040D21] border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-purple-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Immediate Gap Action *</label>
+                        <select id="missing-action" class="w-full bg-[#040D21] border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-purple-500">
+                            <option value="Search Ongoing - Hold">Search Ongoing (Hold)</option>
+                            <option value="Queue Replacement Reorder">Add to Buy List Immediately</option>
+                            <option value="Borrowed Spare from Warehouse">Filled via Warehouse Spare</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Incident Details & Root Cause *</label>
+                    <textarea id="missing-notes" required rows="3" placeholder="Describe when the item was last seen, pack-up check findings, or vehicle sweep notes..." class="w-full bg-[#040D21] border border-slate-700 rounded-lg p-3 text-xs text-slate-200 focus:outline-none focus:border-purple-500"></textarea>
+                </div>
+
+                <label class="flex items-center space-x-2.5 bg-purple-500/10 border border-purple-500/30 p-3 rounded-xl cursor-pointer">
+                    <input type="checkbox" id="missing-auto-buy" checked class="rounded text-purple-500 focus:ring-purple-500 bg-[#040D21] border-slate-700">
+                    <span class="text-xs text-purple-200 font-medium">Automatically add replacement item to Procurement Buy List</span>
+                </label>
+
+                <div class="pt-2 flex justify-end space-x-2 border-t border-slate-800">
+                    <button type="button" onclick="closeMissingReportModal()" class="bg-slate-800 text-slate-300 text-xs px-4 py-2 rounded-lg font-medium">Cancel</button>
+                    <button type="submit" class="bg-purple-500 hover:bg-purple-600 text-slate-950 font-bold text-xs px-4 py-2 rounded-lg transition shadow-lg shadow-purple-500/20">
+                        Log Missing Tool
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- DAMAGE REPORT MODAL WITH PHOTO & ASSESSMENT -->
+    <div id="damage-report-modal" class="fixed inset-0 bg-[#040D21]/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-[#071430] border border-slate-800 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+            <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-[#030A1A]">
+                <div class="flex items-center space-x-2 text-rose-400">
+                    <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                    <h3 class="font-bold text-sm text-slate-100">Submit Damage Assessment & Photo</h3>
+                </div>
+                <button onclick="closeDamageReportModal()" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form id="damage-report-form" onsubmit="handleDamageReportSubmit(event)" class="p-5 overflow-y-auto custom-scrollbar space-y-4 flex-1">
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Select Affected Tool *</label>
+                    <select id="damage-tool-select" required class="w-full bg-[#040D21] border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-rose-500">
+                        <!-- Populated via JS -->
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Damage Severity *</label>
+                    <select id="damage-severity" required class="w-full bg-[#040D21] border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-rose-500">
+                        <option value="Minor - Service Needed">Minor (Service/Repair)</option>
+                        <option value="Major - Unusable">Major (Damaged / Broken)</option>
+                        <option value="Critical - Beyond Repair">Critical (Procurement Needed)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Tool Damage Assessment Notes *</label>
+                    <textarea id="damage-notes" required rows="3" placeholder="Describe component failure, cracked casing, degraded battery cell, site incident..." class="w-full bg-[#040D21] border border-slate-700 rounded-lg p-3 text-xs text-slate-200 focus:outline-none focus:border-rose-500"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Damage Evidence Picture (Optional)</label>
+                    <div class="border-2 border-dashed border-slate-700 hover:border-rose-500/50 rounded-xl p-4 text-center cursor-pointer relative bg-[#040D21]/60">
+                        <input type="file" id="damage-photo-input" accept="image/*" onchange="previewDamagePhoto(event)" class="absolute inset-0 opacity-0 cursor-pointer">
+                        <div id="damage-photo-placeholder" class="space-y-1">
+                            <i class="fa-solid fa-cloud-arrow-up text-2xl text-slate-400"></i>
+                            <p class="text-xs text-slate-300 font-medium">Click to upload photo or take picture</p>
+                            <p class="text-[10px] text-slate-500">PNG, JPG, WEBP formats allowed</p>
+                        </div>
+                        <img id="damage-photo-preview" alt="Damage photo preview" class="hidden max-h-40 mx-auto rounded-lg object-cover border border-slate-700">
+                    </div>
+                </div>
+
+                <div class="pt-2 flex justify-end space-x-2 border-t border-slate-800">
+                    <button type="button" onclick="closeDamageReportModal()" class="bg-slate-800 text-slate-300 text-xs px-4 py-2 rounded-lg font-medium">Cancel</button>
+                    <button type="submit" class="bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs px-4 py-2 rounded-lg transition shadow-lg shadow-rose-500/20">
+                        Submit Assessment Log
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOOL TIMELINE & STATUS MODAL -->
+    <div id="timeline-modal" class="fixed inset-0 bg-[#040D21]/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-[#071430] border border-[#0095FF]/30 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-[#030A1A]">
+                <div>
+                    <h3 id="modal-tool-title" class="font-bold text-sm text-slate-100">[Category] Tool Name</h3>
+                    <p id="modal-tool-set" class="text-[11px] text-slate-400">Set A Operational • 1 unit</p>
+                </div>
+                <button onclick="closeTimelineModal()" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto custom-scrollbar space-y-5 flex-1">
+                <div class="bg-[#040D21] border border-slate-800 p-3.5 rounded-xl space-y-3">
+                    <p class="text-xs font-semibold text-slate-300">Update Condition / Status</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <button onclick="updateToolStatus('Operational')" class="bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 text-emerald-400 font-semibold py-2 px-1 text-[11px] rounded-lg text-center transition">
+                            <i class="fa-solid fa-check-circle block mb-1 text-sm"></i> Operational
+                        </button>
+                        <button onclick="updateToolStatus('Maintenance')" class="bg-[#0095FF]/10 border border-[#0095FF]/30 hover:bg-[#0095FF]/20 text-[#38BDF8] font-semibold py-2 px-1 text-[11px] rounded-lg text-center transition">
+                            <i class="fa-solid fa-wrench block mb-1 text-sm"></i> Service/Repair
+                        </button>
+                        <button onclick="updateToolStatus('Broken')" class="bg-rose-500/10 border border-rose-500/30 hover:bg-rose-500/20 text-rose-400 font-semibold py-2 px-1 text-[11px] rounded-lg text-center transition">
+                            <i class="fa-solid fa-triangle-exclamation block mb-1 text-sm"></i> Damaged
+                        </button>
+                        <button onclick="updateToolStatus('Missing')" class="bg-purple-500/10 border border-purple-500/30 hover:bg-purple-500/20 text-purple-300 font-semibold py-2 px-1 text-[11px] rounded-lg text-center transition">
+                            <i class="fa-solid fa-magnifying-glass-minus block mb-1 text-sm"></i> Missing
+                        </button>
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-800 flex justify-between items-center">
+                        <span class="text-[11px] text-slate-400">Remove item from inventory:</span>
+                        <button type="button" onclick="confirmDeleteSelectedTool()" class="bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-semibold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-trash"></i> Delete Tool
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold text-slate-200 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-timeline text-[#0095FF]"></i> Equipment History, Missing & Damage Reports
+                    </h4>
+                    <div class="relative border-l border-slate-700 ml-3 space-y-4 text-xs" id="modal-timeline-container">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-3 border-t border-slate-800 bg-[#030A1A] flex justify-end">
+                <button onclick="closeTimelineModal()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs px-4 py-2 rounded-lg font-medium">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD NEW TOOL MODAL -->
+    <div id="add-tool-modal" class="fixed inset-0 bg-[#040D21]/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-[#071430] border border-[#0095FF]/30 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
+            <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-[#030A1A]">
+                <h3 class="font-bold text-sm text-slate-100">Add New Tool to Inventory</h3>
+                <button onclick="closeAddToolModal()" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form onsubmit="handleAddNewTool(event)" class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Tool Name *</label>
+                    <input type="text" id="add-tool-name" required placeholder="e.g. Cordless Impact Driver" class="w-full bg-[#040D21] border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-[#0095FF]">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Category *</label>
+                        <select id="add-tool-category" required class="w-full bg-[#040D21] border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-[#0095FF]">
+                            <option value="Handtools">Handtools</option>
+                            <option value="Battery cordless">Battery cordless</option>
+                            <option value="Cord tools">Cord tools</option>
+                            <option value="Drill bit">Drill bit</option>
+                            <option value="Safety">Safety</option>
+                            <option value="Inv mounting">Inv mounting</option>
+                            <option value="Crimping tools">Crimping tools</option>
+                            <option value="Rail mount">Rail mount</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Initial Set Assignment *</label>
+                        <select id="add-tool-set" required class="w-full bg-[#040D21] border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-[#0095FF]">
+                            <option value="Set A">Set A</option>
+                            <option value="Set B">Set B</option>
+                            <option value="Unassigned">Unassigned</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Quantity *</label>
+                    <input type="number" id="add-tool-qty" min="1" value="1" required class="w-full bg-[#040D21] border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-[#0095FF]">
+                </div>
+                <div class="pt-2 flex justify-end space-x-2">
+                    <button type="button" onclick="closeAddToolModal()" class="bg-slate-800 text-slate-300 text-xs px-4 py-2 rounded-lg">Cancel</button>
+                    <button type="submit" class="ephemeris-btn font-bold text-xs px-4 py-2 rounded-lg">Add Tool</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TAILBOARD RETURN VERIFICATION MODAL (CATCHES MISSING TOOLS ON RETURN) -->
+    <div id="return-audit-modal" class="fixed inset-0 bg-[#040D21]/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-[#071430] border border-[#0095FF]/40 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-[#030A1A]">
+                <div>
+                    <h3 class="font-bold text-sm text-white">Tailboard Return & Missing Check</h3>
+                    <p id="return-audit-subtitle" class="text-[11px] text-[#38BDF8]">Verify every tool returned from site</p>
+                </div>
+                <button onclick="closeReturnAuditModal()" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto custom-scrollbar space-y-3 flex-1">
+                <p class="text-xs text-slate-300">Check all tools physically accounted for upon return. <span class="text-purple-300 font-semibold">Unchecked items will automatically be flagged as Missing.</span></p>
+                <div id="return-checklist-container" class="divide-y divide-slate-800 border border-slate-800 rounded-xl bg-[#040D21]"></div>
+            </div>
+            <div class="p-4 border-t border-slate-800 bg-[#030A1A] flex justify-end gap-2">
+                <button onclick="closeReturnAuditModal()" class="bg-slate-800 text-slate-300 text-xs px-4 py-2 rounded-lg font-medium">Cancel</button>
+                <button onclick="confirmReturnAudit()" class="ephemeris-btn text-xs font-bold px-4 py-2 rounded-lg">Complete Return & Log Gaps</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRE-DEPLOYMENT PHOTO VIEWER MODAL -->
+    <div id="deploy-photo-viewer-modal" class="fixed inset-0 bg-[#040D21]/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-[#071430] border border-[#0095FF]/35 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden">
+            <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-[#030A1A]">
+                <div>
+                    <h3 id="viewer-deploy-title" class="font-bold text-sm text-slate-100">Pre-Deployment Verification Photo</h3>
+                    <p id="viewer-deploy-meta" class="text-[11px] text-slate-400">Site & Crew Details</p>
+                </div>
+                <button onclick="document.getElementById('deploy-photo-viewer-modal').classList.add('hidden')" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-4 bg-[#040D21] flex justify-center">
+                <img id="viewer-deploy-img" src="" alt="Deployment Proof" class="max-h-[65vh] rounded-xl border border-slate-800 object-contain">
+            </div>
+        </div>
+    </div>
+
+    <!-- COMPLETE APPLICATION LOGIC (SELF-CONTAINED, ZERO EXTERNAL ERRORS) -->
+    <script>
+        // --- TOAST NOTIFICATIONS (REPLACES NATIVE ALERTS) ---
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const colors = {
+                success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+                error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
+                warning: 'bg-purple-950/95 border-purple-500/50 text-purple-200',
+                info: 'bg-[#071430]/95 border-[#0095FF]/50 text-[#38BDF8]'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                error: 'fa-circle-exclamation text-rose-400',
+                warning: 'fa-magnifying-glass-minus text-purple-400',
+                info: 'fa-circle-info text-[#0095FF]'
+            };
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto border px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-xs font-medium transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-sm"></i><span class="flex-1">${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-6px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // --- INITIAL SEED DATA ---
+        const DEFAULT_TOOLS = [
+            { id: 'T-001', name: 'SDS Cordless Rotary Hammer', category: 'Battery cordless', set: 'Set A', qty: 1, status: 'Operational', timeline: [{ date: '2026-11-01', status: 'Operational', note: 'Passed pre-deployment inspection' }] },
+            { id: 'T-002', name: 'Brushless Hand Drill', category: 'Battery cordless', set: 'Set A', qty: 1, status: 'Operational', timeline: [{ date: '2026-11-01', status: 'Operational', note: 'Chuck calibrated and tested' }] },
+            { id: 'T-003', name: 'Heavy Duty Corded Drill', category: 'Cord tools', set: 'Set A', qty: 1, status: 'Operational', timeline: [{ date: '2026-11-01', status: 'Operational', note: 'Power cord insulation verified' }] },
+            { id: 'T-004', name: 'Socket Wrench Set', category: 'Handtools', set: 'Set A', qty: 4, status: 'Operational', timeline: [{ date: '2026-11-01', status: 'Operational', note: 'Full metric socket tray verified' }] },
+            { id: 'T-005', name: 'Adjustable Wrench Small', category: 'Handtools', set: 'Set A', qty: 1, status: 'Operational', timeline: [{ date: '2026-11-01', status: 'Operational', note: 'Ready for dispatch' }] },
+            { id: 'T-006', name: 'Locking Vice Grip', category: 'Handtools', set: 'Set A', qty: 1, status: 'Operational', timeline: [{ date: '2026-11-01', status: 'Operational', note: 'Ready for dispatch' }] },
+            { id: 'T-007', name: 'Bolt Cutter Long', category: 'Handtools', set: 'Set A', qty: 1, status: 'Operational', timeline: [{ date: '2026-11-01', status: 'Operational', note: 'Blade edge inspected' }] },
+            { id: 'T-008', name: '18V Fast Charger', category: 'Battery cordless', set: 'Set A', qty: 1, status: 'Operational', timeline: [{ date: '2026-11-01', status: 'Operational', note: 'Output voltage nominal' }] },
+            { id: 'T-009', name: '18V Li-Ion Battery 5.0Ah', category: 'Battery cordless', set: 'Set A', qty: 2, status: 'Operational', timeline: [{ date: '2026-11-01', status: 'Operational', note: '100% charge health' }] },
+            { id: 'T-010', name: 'Battery Hydraulic Crimper', category: 'Crimping tools', set: 'Set B', qty: 1, status: 'Operational', timeline: [{ date: '2026-11-02', status: 'Operational', note: 'Hydraulic pressure checked' }] },
+            { id: 'T-011', name: 'Ratchet PVC Pipe Cutter', category: 'Handtools', set: 'Set B', qty: 1, status: 'Operational', timeline: [{ date: '2026-11-02', status: 'Operational', note: 'Blade sharp' }] },
+            { id: 'T-012', name: 'Panel Lifter Rope Blue', category: 'Rail mount', set: 'Set B', qty: 2, status: 'Operational', timeline: [{ date: '2026-11-02', status: 'Operational', note: 'Load rating verified' }] },
+            { id: 'T-013', name: 'Digital Clamp Multimeter', category: 'Handtools', set: 'Set B', qty: 2, status: 'Operational', timeline: [{ date: '2026-11-02', status: 'Operational', note: 'Calibration sticker valid' }] },
+            { id: 'T-014', name: 'Torque Wrench Calibrated', category: 'Rail mount', set: 'Set B', qty: 2, status: 'Operational', timeline: [{ date: '2026-11-02', status: 'Operational', note: 'Set to 25 Nm spec' }] },
+            { id: 'T-015', name: 'Safety Helmet Blue', category: 'Safety', set: 'Maintenance', qty: 3, status: 'Broken', timeline: [{ date: '2026-11-05', status: 'Broken', note: 'Cracked outer shell after site impact' }] },
+            { id: 'T-016', name: 'Safety Helmet White', category: 'Safety', set: 'Maintenance', qty: 1, status: 'Broken', timeline: [{ date: '2026-11-05', status: 'Broken', note: 'Broken internal suspension harness' }] },
+            { id: 'T-017', name: 'Battery Pack #12', category: 'Battery cordless', set: 'Maintenance', qty: 1, status: 'Broken', timeline: [{ date: '2026-11-04', status: 'Broken', note: 'Degraded lithium cells / fails to charge' }] },
+            { id: 'T-018', name: 'Insulated Electrical Knife', category: 'Handtools', set: 'Maintenance', qty: 1, status: 'Broken', timeline: [{ date: '2026-11-05', status: 'Broken', note: 'Dulled blade and broken insulated handle' }] },
+            { id: 'T-019', name: 'Industrial Sealant Gun', category: 'Inv mounting', set: 'Maintenance', qty: 1, status: 'Maintenance', timeline: [{ date: '2026-11-05', status: 'Maintenance', note: 'Piston drive mechanism requires lubrication' }] },
+            { id: 'T-020', name: 'Cordless Framing Nail Gun', category: 'Inv mounting', set: 'Maintenance', qty: 1, status: 'Maintenance', timeline: [{ date: '2026-11-05', status: 'Maintenance', note: 'Pneumatic valve seal inspection' }] }
+        ];
+
+        const DEFAULT_DEPLOYMENTS = [
+            {
+                id: 'DEP-2026-001',
+                siteName: 'Solar Substation - Site Delta',
+                crewLead: 'Engr. Alex Reyes',
+                issuedBy: 'Admin User',
+                date: '2026-11-02',
+                mode: 'Package',
+                packageType: 'Set A',
+                toolIds: ['T-001', 'T-002', 'T-003', 'T-004', 'T-005', 'T-006', 'T-007', 'T-008', 'T-009'],
+                manifestSummary: 'Full Set A Operational Package (9 line items)',
+                totalUnits: 13,
+                status: 'Active On-Site',
+                photo: ''
+            }
+        ];
+
+        const DEFAULT_BUY_LIST = [
+            { id: 'BUY-1', name: '[Safety] Safety Helmet Blue', qty: 3, reason: 'Replacement for cracked field units' },
+            { id: 'BUY-2', name: '[Safety] Safety Helmet White', qty: 1, reason: 'Replacement for broken harness shell' },
+            { id: 'BUY-3', name: '[Battery cordless] Battery Pack #12', qty: 1, reason: 'Cell failure' },
+            { id: 'BUY-4', name: '[Handtools] Insulated Electrical Knife', qty: 1, reason: 'Irreparable handle breakage' }
+        ];
+
+        // --- PERSISTENT STORAGE STATE ---
+        const STORAGE_KEYS = {
+            TOOLS: 'ephemeris_tools_v2',
+            DEPLOYMENTS: 'ephemeris_deployments_v2',
+            BUY_LIST: 'ephemeris_buylist_v2',
+            MISSING: 'ephemeris_missing_v2',
+            USER: 'ephemeris_user_v2'
+        };
+
+        let tools = JSON.parse(localStorage.getItem(STORAGE_KEYS.TOOLS) || 'null') || structuredClone(DEFAULT_TOOLS);
+        let deployments = JSON.parse(localStorage.getItem(STORAGE_KEYS.DEPLOYMENTS) || 'null') || structuredClone(DEFAULT_DEPLOYMENTS);
+        let buyList = JSON.parse(localStorage.getItem(STORAGE_KEYS.BUY_LIST) || 'null') || structuredClone(DEFAULT_BUY_LIST);
+        let missingRecords = JSON.parse(localStorage.getItem(STORAGE_KEYS.MISSING) || '[]');
+        let selectedToolId = null;
+        let pendingDeploymentPhotoDataUrl = null;
+        let pendingDamagePhotoDataUrl = null;
+        let activeReturnDeploymentId = null;
+        let conditionChartInstance = null;
+        let setChartInstance = null;
+
+        function saveAllState() {
+            localStorage.setItem(STORAGE_KEYS.TOOLS, JSON.stringify(tools));
+            localStorage.setItem(STORAGE_KEYS.DEPLOYMENTS, JSON.stringify(deployments));
+            localStorage.setItem(STORAGE_KEYS.BUY_LIST, JSON.stringify(buyList));
+            localStorage.setItem(STORAGE_KEYS.MISSING, JSON.stringify(missingRecords));
+        }
+
+        // --- AUTHENTICATION & THEME ---
+        function toggleAuthTheme() {
+            const overlay = document.getElementById('login-overlay');
+            const icon = document.getElementById('theme-icon');
+            const text = document.getElementById('theme-text');
+            overlay.classList.toggle('light-auth');
+            const isLight = overlay.classList.contains('light-auth');
+            icon.className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+            text.textContent = isLight ? 'Dark Mode' : 'Light Mode';
+        }
+
+        function toggleAuthMode(mode) {
+            const nameField = document.getElementById('signup-name-field');
+            const confirmField = document.getElementById('signup-confirm-field');
+            const submitBtn = document.getElementById('auth-submit-btn');
+            const signInTab = document.getElementById('tab-signin-btn');
+            const signUpTab = document.getElementById('tab-signup-btn');
+
+            if (mode === 'signup') {
+                nameField.classList.remove('hidden');
+                confirmField.classList.remove('hidden');
+                submitBtn.textContent = 'Create Account & Enter Portal';
+                signUpTab.className = 'w-1/2 py-2 text-xs font-bold rounded-lg transition bg-[#0095FF]/20 text-[#38BDF8] border border-[#0095FF]/40';
+                signInTab.className = 'w-1/2 py-2 text-xs font-bold rounded-lg transition text-slate-400 hover:text-slate-200';
+            } else {
+                nameField.classList.add('hidden');
+                confirmField.classList.add('hidden');
+                submitBtn.textContent = 'Sign In to Portal';
+                signInTab.className = 'w-1/2 py-2 text-xs font-bold rounded-lg transition bg-[#0095FF]/20 text-[#38BDF8] border border-[#0095FF]/40';
+                signUpTab.className = 'w-1/2 py-2 text-xs font-bold rounded-lg transition text-slate-400 hover:text-slate-200';
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('login-username').value.trim() || 'Admin User';
+            const fullName = document.getElementById('login-fullname').value.trim();
+            const roleText = document.getElementById('login-role').value;
+            const displayName = fullName || (username.toLowerCase() === 'admin' ? 'Admin User' : username);
+
+            const initials = displayName.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2) || 'EP';
+            document.getElementById('user-display-name').textContent = displayName;
+            document.getElementById('user-display-role').textContent = roleText;
+            document.getElementById('user-avatar').textContent = initials;
+
+            localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify({ displayName, roleText, initials }));
+            document.getElementById('login-overlay').classList.add('hidden');
+            showToast(`Welcome to EPHEMERIS Tools 2.0, ${displayName}`, 'success');
+        }
+
+        function logout() {
+            localStorage.removeItem(STORAGE_KEYS.USER);
+            document.getElementById('login-overlay').classList.remove('hidden');
+        }
+
+        // --- NAVIGATION TABS ---
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const activeSection = document.getElementById(`tab-${tabName}`);
+            if (activeSection) activeSection.classList.remove('hidden');
+
+            const titles = {
+                home: 'Dashboard Overview',
+                tools: 'Tools Inventory & Gap Resolution',
+                deploy: 'Site Deployments & Dispatch',
+                reports: 'Reports, Procurement & Analytics'
+            };
+            document.getElementById('page-title').textContent = titles[tabName] || 'Dashboard';
+
+            ['home', 'tools', 'deploy', 'reports'].forEach(t => {
+                const navBtn = document.getElementById(`nav-${t}`);
+                const mobBtn = document.getElementById(`mob-nav-${t}`);
+                if (navBtn) {
+                    navBtn.className = t === tabName
+                        ? 'nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-semibold text-sm transition text-[#38BDF8] bg-[#0095FF]/15 border border-[#0095FF]/35'
+                        : 'nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm transition text-slate-400 hover:bg-[#071430] hover:text-slate-200';
+                }
+                if (mobBtn) {
+                    mobBtn.className = t === tabName
+                        ? 'flex flex-col items-center text-[#38BDF8] font-semibold'
+                        : 'flex flex-col items-center text-slate-400';
+                }
+            });
+
+            if (tabName === 'tools') renderToolsList();
+            if (tabName === 'deploy') {
+                renderIndividualPicker();
+                renderDeploymentHistory();
+                checkSelectedSetGaps();
+            }
+            if (tabName === 'reports') renderReports();
+        }
+
+        // --- DASHBOARD & METRICS RENDERING ---
+        function updateDashboard() {
+            const totalUnits = tools.reduce((sum, t) => sum + (parseInt(t.qty, 10) || 1), 0);
+            const setAUnits = tools.filter(t => t.set === 'Set A').reduce((sum, t) => sum + (parseInt(t.qty, 10) || 1), 0);
+            const setBUnits = tools.filter(t => t.set === 'Set B').reduce((sum, t) => sum + (parseInt(t.qty, 10) || 1), 0);
+            const onSiteUnits = deployments.filter(d => d.status === 'Active On-Site').reduce((sum, d) => sum + (parseInt(d.totalUnits, 10) || 0), 0);
+            const repairBrokenUnits = tools.filter(t => t.status === 'Maintenance' || t.status === 'Broken').reduce((sum, t) => sum + (parseInt(t.qty, 10) || 1), 0);
+            const missingUnits = missingRecords.reduce((sum, r) => sum + (parseInt(r.qty, 10) || 1), 0);
+            const toBuyUnits = buyList.reduce((sum, b) => sum + (parseInt(b.qty, 10) || 1), 0);
+
+            document.getElementById('stat-total').textContent = totalUnits;
+            document.getElementById('stat-seta').textContent = setAUnits;
+            document.getElementById('stat-setb').textContent = setBUnits;
+            document.getElementById('stat-onsite').textContent = onSiteUnits;
+            document.getElementById('stat-repair').textContent = repairBrokenUnits;
+            document.getElementById('stat-missing').textContent = missingUnits;
+            document.getElementById('stat-tobuy').textContent = toBuyUnits;
+
+            document.getElementById('home-alert-repair').textContent = `${repairBrokenUnits} tool unit(s) need repair or service.`;
+            document.getElementById('home-alert-buy').textContent = `${buyList.length} item(s) (${toBuyUnits} units) on the buy list.`;
+
+            const missingBanner = document.getElementById('home-missing-banner');
+            if (missingUnits > 0) {
+                missingBanner.classList.remove('hidden');
+                document.getElementById('home-alert-missing').textContent = `${missingUnits} tool unit(s) reported missing or unaccounted.`;
+            } else {
+                missingBanner.classList.add('hidden');
+            }
+
+            // Recent Audit Timeline
+            const timelineEl = document.getElementById('recent-activity-list');
+            const events = [];
+
+            missingRecords.forEach(m => {
+                events.push({
+                    title: `${m.toolName} (x${m.qty})`,
+                    note: `${m.notes} • Last seen: ${m.site} (${m.crew})`,
+                    date: m.date,
+                    status: 'Missing'
+                });
+            });
+
+            tools.forEach(t => {
+                if (t.timeline && t.timeline.length > 0) {
+                    const latest = t.timeline[0];
+                    if (latest.status !== 'Operational' || events.length < 6) {
+                        events.push({
+                            title: t.name,
+                            note: latest.note,
+                            date: latest.date,
+                            status: latest.status
+                        });
+                    }
+                }
+            });
+
+            events.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+            timelineEl.innerHTML = events.slice(0, 6).map(ev => {
+                const badgeMap = {
+                    Operational: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
+                    Maintenance: 'bg-[#0095FF]/15 text-[#38BDF8] border-[#0095FF]/40',
+                    Broken: 'bg-rose-500/15 text-rose-300 border-rose-500/40',
+                    Missing: 'bg-purple-500/15 text-purple-300 border-purple-500/40'
+                };
+                const dotMap = {
+                    Operational: 'bg-emerald-400',
+                    Maintenance: 'bg-[#0095FF]',
+                    Broken: 'bg-rose-400',
+                    Missing: 'bg-purple-400'
+                };
+                return `
+                    <div class="bg-[#040D21] border border-slate-800/90 p-3.5 rounded-xl flex items-start justify-between gap-3">
+                        <div class="flex items-start gap-2.5">
+                            <span class="w-2 h-2 rounded-full ${dotMap[ev.status] || 'bg-[#0095FF]'} mt-1.5 flex-shrink-0"></span>
+                            <div>
+                                <p class="font-bold text-slate-100">${ev.title}</p>
+                                <p class="text-slate-400 mt-0.5">${ev.note}</p>
+                            </div>
+                        </div>
+                        <div class="text-right flex-shrink-0">
+                            <span class="text-[10px] text-slate-500 block mb-1">${ev.date}</span>
+                            <span class="${badgeMap[ev.status] || badgeMap.Operational} border text-[10px] font-semibold px-2.5 py-0.5 rounded-full">${ev.status}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // --- TOOLS INVENTORY & MISSING GAP PANEL ---
+        function renderMissingPanel() {
+            const panel = document.getElementById('missing-tools-panel');
+            const listContainer = document.getElementById('missing-tools-list');
+            if (!panel || !listContainer) return;
+
+            if (missingRecords.length > 0) {
+                panel.classList.remove('hidden');
+                listContainer.innerHTML = missingRecords.map(r => `
+                    <div class="bg-[#040D21] border border-purple-500/35 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="space-y-0.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="bg-purple-500/20 text-purple-300 border border-purple-500/30 text-[10px] font-bold px-2 py-0.5 rounded">x${r.qty}</span>
+                                <p class="text-xs font-bold text-slate-100">[${r.category}] ${r.toolName}</p>
+                                <span class="text-[10px] text-slate-400">• ${r.set}</span>
+                            </div>
+                            <p class="text-[11px] text-slate-400">Last Site: <span class="text-slate-200 font-medium">${r.site}</span> (${r.crew}) • ${r.date}</p>
+                            <p class="text-[11px] text-purple-300/90 italic">"${r.notes}"</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 self-end sm:self-center">
+                            <button onclick="resolveMissingRecord('${r.id}')" class="bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg transition">
+                                <i class="fa-solid fa-check mr-1"></i>Mark Found
+                            </button>
+                            <button onclick="queueMissingToBuyList('${r.id}')" class="bg-[#0095FF]/15 hover:bg-[#0095FF]/25 text-[#38BDF8] border border-[#0095FF]/35 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg transition">
+                                + Buy List
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                panel.classList.add('hidden');
+            }
+        }
+
+        function renderToolsList() {
+            renderMissingPanel();
+            const search = (document.getElementById('tool-search')?.value || '').toLowerCase();
+            const filterSet = document.getElementById('filter-set')?.value || 'ALL';
+            const filterStatus = document.getElementById('filter-status')?.value || 'ALL';
+
+            const filtered = tools.filter(t => {
+                const matchSearch = t.name.toLowerCase().includes(search) || t.category.toLowerCase().includes(search);
+                const matchSet = filterSet === 'ALL' || t.set === filterSet;
+                const matchStatus = filterStatus === 'ALL' || t.status === filterStatus;
+                return matchSearch && matchSet && matchStatus;
+            });
+
+            document.getElementById('tools-count-header').textContent = `TOOLS INVENTORY (${filtered.length} ITEMS)`;
+            const container = document.getElementById('tools-container');
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="p-8 text-center text-slate-500 text-xs">No tools match the selected filters.</div>`;
+                return;
+            }
+
+            const statusBadge = {
+                Operational: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
+                Maintenance: 'bg-[#0095FF]/15 text-[#38BDF8] border-[#0095FF]/35',
+                Broken: 'bg-rose-500/15 text-rose-400 border-rose-500/35',
+                Missing: 'bg-purple-500/15 text-purple-300 border-purple-500/40'
+            };
+
+            container.innerHTML = filtered.map(t => `
+                <div onclick="openTimelineModal('${t.id}')" class="p-4 hover:bg-[#0B1D42]/60 transition flex items-center justify-between gap-3 cursor-pointer">
+                    <div class="flex items-center space-x-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-[#040D21] border border-[#0095FF]/25 flex items-center justify-center font-bold text-xs text-[#38BDF8] flex-shrink-0">
+                            x${t.qty}
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold text-slate-100 truncate">[${t.category}] ${t.name}</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">${t.set} • ${(t.timeline || []).length} timeline log(s)</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2 flex-shrink-0">
+                        <span class="${statusBadge[t.status] || statusBadge.Operational} border text-[11px] font-semibold px-3 py-1 rounded-full">
+                            ${t.status}
+                        </span>
+                        <button onclick="event.stopPropagation(); deleteToolById('${t.id}')" title="Delete Tool" class="text-slate-500 hover:text-rose-400 p-2 rounded-lg transition">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function jumpToMissingTools() {
+            switchTab('tools');
+            const filterEl = document.getElementById('filter-status');
+            if (filterEl) {
+                filterEl.value = 'Missing';
+                renderToolsList();
+            }
+        }
+
+        // --- TOOL TIMELINE & STATUS MODAL ---
+        function openTimelineModal(toolId) {
+            selectedToolId = toolId;
+            const tool = tools.find(t => t.id === toolId);
+            if (!tool) return;
+
+            document.getElementById('modal-tool-title').textContent = `[${tool.category}] ${tool.name}`;
+            document.getElementById('modal-tool-set').textContent = `${tool.set} • ${tool.qty} unit(s) • Current: ${tool.status}`;
+
+            const timelineContainer = document.getElementById('modal-timeline-container');
+            timelineContainer.innerHTML = (tool.timeline || []).map(entry => `
+                <div class="ml-4 relative pb-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#0095FF] absolute -left-[21px] top-1 ring-4 ring-[#071430]"></span>
+                    <div class="bg-[#040D21] border border-slate-800 p-3 rounded-xl space-y-1.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-[#38BDF8]">${entry.status}</span>
+                            <span class="text-[10px] text-slate-500">${entry.date}</span>
+                        </div>
+                        <p class="text-slate-300">${entry.note}</p>
+                        ${entry.photo ? `<img src="${entry.photo}" alt="Evidence" class="max-h-36 rounded-lg border border-slate-700 mt-2">` : ''}
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('timeline-modal').classList.remove('hidden');
+        }
+
+        function closeTimelineModal() {
+            document.getElementById('timeline-modal').classList.add('hidden');
+            selectedToolId = null;
+        }
+
+        function updateToolStatus(newStatus) {
+            const tool = tools.find(t => t.id === selectedToolId);
+            if (!tool) return;
+
+            const today = new Date().toISOString().slice(0, 10);
+            tool.status = newStatus;
+            if (newStatus === 'Maintenance' || newStatus === 'Broken') {
+                tool.set = 'Maintenance';
+            }
+            tool.timeline = tool.timeline || [];
+            tool.timeline.unshift({
+                date: today,
+                status: newStatus,
+                note: `Status updated manually to ${newStatus}`
+            });
+
+            if (newStatus === 'Missing') {
+                const exists = missingRecords.some(r => r.toolId === tool.id);
+                if (!exists) {
+                    missingRecords.unshift({
+                        id: 'MIS-' + Date.now(),
+                        toolId: tool.id,
+                        toolName: tool.name,
+                        category: tool.category,
+                        set: tool.set,
+                        qty: tool.qty,
+                        site: 'Inventory Audit Check',
+                        crew: 'Depot / Unassigned',
+                        gapAction: 'Search Ongoing - Hold',
+                        notes: 'Flagged missing during inventory status review',
+                        date: today
+                    });
+                }
+            } else {
+                missingRecords = missingRecords.filter(r => r.toolId !== tool.id);
+            }
+
+            saveAllState();
+            updateDashboard();
+            renderToolsList();
+            openTimelineModal(tool.id);
+            showToast(`Updated ${tool.name} to ${newStatus}`, 'info');
+        }
+
+        function deleteToolById(toolId) {
+            const idx = tools.findIndex(t => t.id === toolId);
+            if (idx === -1) return;
+            const removed = tools.splice(idx, 1)[0];
+            missingRecords = missingRecords.filter(r => r.toolId !== toolId);
+            saveAllState();
+            updateDashboard();
+            renderToolsList();
+            showToast(`Removed ${removed.name} from inventory`, 'warning');
+        }
+
+        function confirmDeleteSelectedTool() {
+            if (!selectedToolId) return;
+            deleteToolById(selectedToolId);
+            closeTimelineModal();
+        }
+
+        // --- ADD NEW TOOL MODAL ---
+        function openAddToolModal() {
+            document.getElementById('add-tool-modal').classList.remove('hidden');
+        }
+
+        function closeAddToolModal() {
+            document.getElementById('add-tool-modal').classList.add('hidden');
+        }
+
+        function handleAddNewTool(event) {
+            event.preventDefault();
+            const name = document.getElementById('add-tool-name').value.trim();
+            const category = document.getElementById('add-tool-category').value;
+            const set = document.getElementById('add-tool-set').value;
+            const qty = parseInt(document.getElementById('add-tool-qty').value, 10) || 1;
+            const today = new Date().toISOString().slice(0, 10);
+
+            tools.unshift({
+                id: 'T-' + Math.floor(100 + Math.random() * 900),
+                name,
+                category,
+                set,
+                qty,
+                status: 'Operational',
+                timeline: [{ date: today, status: 'Operational', note: 'Added to EPHEMERIS inventory' }]
+            });
+
+            saveAllState();
+            updateDashboard();
+            renderToolsList();
+            event.target.reset();
+            closeAddToolModal();
+            showToast(`Added ${qty}x ${name} to ${set}`, 'success');
+        }
+
+        // --- REPORT MISSING TOOL WORKFLOW ---
+        function openMissingReportModal(preselectToolId) {
+            const select = document.getElementById('missing-tool-select');
+            select.innerHTML = tools.map(t => `
+                <option value="${t.id}" data-qty="${t.qty}" ${preselectToolId === t.id ? 'selected' : ''}>
+                    [${t.category}] ${t.name} (${t.set} • Qty: ${t.qty})
+                </option>
+            `).join('');
+            syncMissingMaxQty();
+            document.getElementById('missing-report-modal').classList.remove('hidden');
+        }
+
+        function closeMissingReportModal() {
+            document.getElementById('missing-report-modal').classList.add('hidden');
+        }
+
+        function syncMissingMaxQty() {
+            const select = document.getElementById('missing-tool-select');
+            const opt = select.options[select.selectedIndex];
+            const qtyInput = document.getElementById('missing-qty');
+            if (opt && opt.dataset.qty) {
+                const maxQ = parseInt(opt.dataset.qty, 10) || 1;
+                qtyInput.max = maxQ;
+                if (parseInt(qtyInput.value, 10) > maxQ) qtyInput.value = maxQ;
+            }
+        }
+
+        function handleMissingReportSubmit(event) {
+            event.preventDefault();
+            const toolId = document.getElementById('missing-tool-select').value;
+            const tool = tools.find(t => t.id === toolId);
+            if (!tool) return;
+
+            const missingQty = parseInt(document.getElementById('missing-qty').value, 10) || 1;
+            const site = document.getElementById('missing-site').value.trim();
+            const crew = document.getElementById('missing-crew').value.trim() || 'Unassigned Crew';
+            const gapAction = document.getElementById('missing-action').value;
+            const notes = document.getElementById('missing-notes').value.trim();
+            const autoBuy = document.getElementById('missing-auto-buy').checked;
+            const today = new Date().toISOString().slice(0, 10);
+
+            tool.status = 'Missing';
+            tool.timeline = tool.timeline || [];
+            tool.timeline.unshift({
+                date: today,
+                status: 'Missing',
+                note: `MISSING (${missingQty}x) at ${site} (${crew}): ${notes} [${gapAction}]`
+            });
+
+            missingRecords.unshift({
+                id: 'MIS-' + Date.now(),
+                toolId: tool.id,
+                toolName: tool.name,
+                category: tool.category,
+                set: tool.set,
+                qty: missingQty,
+                site,
+                crew,
+                gapAction,
+                notes,
+                date: today
+            });
+
+            if (autoBuy) {
+                buyList.unshift({
+                    id: 'BUY-' + Date.now(),
+                    name: `[${tool.category}] ${tool.name}`,
+                    qty: missingQty,
+                    reason: `Missing replacement (${site} - ${crew})`
+                });
+            }
+
+            saveAllState();
+            updateDashboard();
+            renderToolsList();
+            renderReports();
+            checkSelectedSetGaps();
+            event.target.reset();
+            closeMissingReportModal();
+            showToast(`Logged ${missingQty}x ${tool.name} as Missing`, 'warning');
+        }
+
+        function resolveMissingRecord(recordId) {
+            const idx = missingRecords.findIndex(r => r.id === recordId);
+            if (idx === -1) return;
+            const rec = missingRecords.splice(idx, 1)[0];
+            const tool = tools.find(t => t.id === rec.toolId);
+            if (tool) {
+                tool.status = 'Operational';
+                tool.timeline = tool.timeline || [];
+                tool.timeline.unshift({
+                    date: new Date().toISOString().slice(0, 10),
+                    status: 'Operational',
+                    note: `Recovered / Found (${rec.qty}x) previously missing from ${rec.site}`
+                });
+            }
+            saveAllState();
+            updateDashboard();
+            renderToolsList();
+            renderReports();
+            checkSelectedSetGaps();
+            showToast(`Marked ${rec.toolName} as Found & Operational`, 'success');
+        }
+
+        function queueMissingToBuyList(recordId) {
+            const rec = missingRecords.find(r => r.id === recordId);
+            if (!rec) return;
+            buyList.unshift({
+                id: 'BUY-' + Date.now(),
+                name: `[${rec.category}] ${rec.toolName}`,
+                qty: rec.qty,
+                reason: `Missing replacement (${rec.site} - ${rec.crew})`
+            });
+            saveAllState();
+            updateDashboard();
+            renderReports();
+            showToast(`Added ${rec.qty}x ${rec.toolName} to Buy List`, 'info');
+        }
+
+        function copyMissingGapReport() {
+            const lines = [
+                'EPHEMERIS ELECTRONICS — MISSING TOOL & GAP REPORT',
+                `Generated: ${new Date().toLocaleString()}`,
+                `Active Missing Records: ${missingRecords.length}`,
+                '----------------------------------------------------'
+            ];
+            if (missingRecords.length === 0) {
+                lines.push('No active missing tools logged.');
+            } else {
+                missingRecords.forEach((r, idx) => {
+                    lines.push(`${idx + 1}. [${r.set}] ${r.qty}x ${r.toolName} — Last Site: ${r.site} (${r.crew}) | Action: ${r.gapAction} | Note: ${r.notes}`);
+                });
+            }
+            const text = lines.join('\n');
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('Missing Tool Gap Report copied to clipboard', 'success');
+        }
+
+        // --- DAMAGE REPORT WORKFLOW ---
+        function openDamageReportModal() {
+            const select = document.getElementById('damage-tool-select');
+            select.innerHTML = tools.map(t => `<option value="${t.id}">[${t.category}] ${t.name} (${t.set})</option>`).join('');
+            pendingDamagePhotoDataUrl = null;
+            document.getElementById('damage-photo-preview').classList.add('hidden');
+            document.getElementById('damage-photo-placeholder').classList.remove('hidden');
+            document.getElementById('damage-report-modal').classList.remove('hidden');
+        }
+
+        function closeDamageReportModal() {
+            document.getElementById('damage-report-modal').classList.add('hidden');
+        }
+
+        function previewDamagePhoto(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                pendingDamagePhotoDataUrl = e.target.result;
+                const img = document.getElementById('damage-photo-preview');
+                img.src = pendingDamagePhotoDataUrl;
+                img.classList.remove('hidden');
+                document.getElementById('damage-photo-placeholder').classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleDamageReportSubmit(event) {
+            event.preventDefault();
+            const toolId = document.getElementById('damage-tool-select').value;
+            const severity = document.getElementById('damage-severity').value;
+            const notes = document.getElementById('damage-notes').value.trim();
+            const today = new Date().toISOString().slice(0, 10);
+
+            const tool = tools.find(t => t.id === toolId);
+            if (!tool) return;
+
+            const isMinor = severity.startsWith('Minor');
+            tool.status = isMinor ? 'Maintenance' : 'Broken';
+            tool.set = 'Maintenance';
+            tool.timeline = tool.timeline || [];
+            tool.timeline.unshift({
+                date: today,
+                status: tool.status,
+                note: `${severity}: ${notes}`,
+                photo: pendingDamagePhotoDataUrl || ''
+            });
+
+            if (!isMinor) {
+                buyList.unshift({
+                    id: 'BUY-' + Date.now(),
+                    name: `[${tool.category}] ${tool.name}`,
+                    qty: tool.qty,
+                    reason: notes
+                });
+            }
+
+            saveAllState();
+            updateDashboard();
+            renderToolsList();
+            renderReports();
+            event.target.reset();
+            closeDamageReportModal();
+            showToast(`Damage assessment logged for ${tool.name}`, 'warning');
+        }
+
+        // --- SITE DEPLOYMENT & MANDATORY PHOTO WORKFLOW ---
+        function toggleDeployMode(mode) {
+            const pkgEl = document.getElementById('deploy-package-selector');
+            const indEl = document.getElementById('deploy-individual-selector');
+            if (mode === 'Individual') {
+                pkgEl.classList.add('hidden');
+                indEl.classList.remove('hidden');
+                renderIndividualPicker();
+            } else {
+                pkgEl.classList.remove('hidden');
+                indEl.classList.add('hidden');
+            }
+        }
+
+        function checkSelectedSetGaps() {
+            const setVal = document.getElementById('deploy-set-select')?.value;
+            const warnBox = document.getElementById('deploy-set-gap-warning');
+            const warnText = document.getElementById('deploy-set-gap-text');
+            if (!setVal || !warnBox) return;
+
+            const gaps = missingRecords.filter(r => r.set === setVal);
+            if (gaps.length > 0) {
+                const count = gaps.reduce((s, g) => s + (parseInt(g.qty, 10) || 1), 0);
+                warnText.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-purple-400 mr-1.5"></i><strong>${setVal} Gap Alert:</strong> ${count} tool unit(s) currently reported missing from this package.`;
+                warnBox.classList.remove('hidden');
+            } else {
+                warnBox.classList.add('hidden');
+            }
+        }
+
+        function renderIndividualPicker() {
+            const search = (document.getElementById('individual-tool-search')?.value || '').toLowerCase();
+            const operationalTools = tools.filter(t => t.status === 'Operational' && (t.name.toLowerCase().includes(search) || t.category.toLowerCase().includes(search)));
+            const container = document.getElementById('individual-picker-list');
+
+            container.innerHTML = operationalTools.map(t => `
+                <label class="p-3 flex items-center justify-between hover:bg-[#071430] cursor-pointer">
+                    <div class="flex items-center gap-2.5">
+                        <input type="checkbox" name="picked-tool" value="${t.id}" onchange="updatePickedCount()" class="rounded text-[#0095FF] focus:ring-[#0095FF] bg-[#040D21] border-slate-700">
+                        <div>
+                            <p class="text-xs font-semibold text-slate-200">[${t.category}] ${t.name}</p>
+                            <p class="text-[10px] text-slate-400">${t.set} • Available: ${t.qty}</p>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-bold text-emerald-400">Ready</span>
+                </label>
+            `).join('');
+            updatePickedCount();
+        }
+
+        function updatePickedCount() {
+            const checked = document.querySelectorAll('input[name="picked-tool"]:checked').length;
+            document.getElementById('individual-selected-count').textContent = `${checked} selected`;
+        }
+
+        function previewDeploymentPhoto(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 900;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+
+                    pendingDeploymentPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+                    document.getElementById('deploy-photo-preview').src = pendingDeploymentPhotoDataUrl;
+                    document.getElementById('deploy-photo-filename').textContent = file.name || 'staged_tools.jpg';
+                    document.getElementById('deploy-photo-placeholder').classList.add('hidden');
+                    document.getElementById('deploy-photo-preview-wrap').classList.remove('hidden');
+
+                    const badge = document.getElementById('deploy-photo-badge');
+                    badge.textContent = 'Photo Verified';
+                    badge.className = 'text-[10px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full font-semibold';
+
+                    const dropzone = document.getElementById('deploy-photo-dropzone');
+                    dropzone.classList.remove('border-rose-500', 'border-slate-700');
+                    dropzone.classList.add('border-emerald-500/60');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearDeploymentPhoto(event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            pendingDeploymentPhotoDataUrl = null;
+            const input = document.getElementById('deploy-photo-input');
+            if (input) input.value = '';
+            document.getElementById('deploy-photo-preview').src = '';
+            document.getElementById('deploy-photo-preview-wrap').classList.add('hidden');
+            document.getElementById('deploy-photo-placeholder').classList.remove('hidden');
+
+            const badge = document.getElementById('deploy-photo-badge');
+            badge.textContent = 'Required';
+            badge.className = 'text-[10px] bg-rose-500/15 text-rose-400 border border-rose-500/30 px-2 py-0.5 rounded-full font-semibold';
+
+            const dropzone = document.getElementById('deploy-photo-dropzone');
+            dropzone.classList.remove('border-emerald-500/60');
+            dropzone.classList.add('border-slate-700');
+        }
+
+        function handleDispatchSubmit(event) {
+            event.preventDefault();
+            if (!pendingDeploymentPhotoDataUrl) {
+                const dropzone = document.getElementById('deploy-photo-dropzone');
+                dropzone.classList.remove('border-slate-700');
+                dropzone.classList.add('border-rose-500');
+                dropzone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                const badge = document.getElementById('deploy-photo-badge');
+                badge.textContent = 'Photo Required Before Dispatch!';
+                badge.className = 'text-[10px] bg-rose-500 text-white px-2.5 py-0.5 rounded-full font-bold animate-pulse';
+                showToast('Please capture or upload a pre-deployment photo before dispatching.', 'error');
+                return;
+            }
+
+            const siteName = document.getElementById('deploy-site-name').value.trim();
+            const crewLead = document.getElementById('deploy-crew-lead').value.trim();
+            const mode = document.querySelector('input[name="deploy-mode"]:checked').value;
+            const issuedBy = document.getElementById('user-display-name').textContent || 'Admin User';
+            const today = new Date().toISOString().slice(0, 10);
+
+            let dispatchedTools = [];
+            let packageType = '';
+            let manifestSummary = '';
+
+            if (mode === 'Package') {
+                const selectedSet = document.getElementById('deploy-set-select').value;
+                dispatchedTools = tools.filter(t => t.set === selectedSet && t.status === 'Operational');
+                packageType = selectedSet;
+                manifestSummary = `Full ${selectedSet} Operational Package (${dispatchedTools.length} line items)`;
+            } else {
+                const checkedIds = Array.from(document.querySelectorAll('input[name="picked-tool"]:checked')).map(cb => cb.value);
+                if (checkedIds.length === 0) {
+                    showToast('Select at least one operational tool to dispatch.', 'error');
+                    return;
+                }
+                dispatchedTools = tools.filter(t => checkedIds.includes(t.id));
+                packageType = 'Custom Pick';
+                manifestSummary = dispatchedTools.map(t => t.name).join(', ');
+            }
+
+            const totalUnits = dispatchedTools.reduce((sum, t) => sum + (parseInt(t.qty, 10) || 1), 0);
+            const dispatchId = `DEP-${new Date().getFullYear()}-${String(deployments.length + 1).padStart(3, '0')}`;
+
+            deployments.unshift({
+                id: dispatchId,
+                siteName,
+                crewLead,
+                issuedBy,
+                date: today,
+                mode,
+                packageType,
+                toolIds: dispatchedTools.map(t => t.id),
+                manifestSummary,
+                totalUnits,
+                status: 'Active On-Site',
+                photo: pendingDeploymentPhotoDataUrl
+            });
+
+            saveAllState();
+            updateDashboard();
+            renderDeploymentHistory();
+            event.target.reset();
+            clearDeploymentPhoto();
+            toggleDeployMode('Package');
+            showToast(`Dispatched ${totalUnits} tools to ${siteName} with photo proof!`, 'success');
+        }
+
+        function renderDeploymentHistory() {
+            const container = document.getElementById('deployment-history-container');
+            if (!container) return;
+
+            container.innerHTML = deployments.map(dep => {
+                const isActive = dep.status === 'Active On-Site';
+                return `
+                    <div class="bg-[#040D21] border border-slate-800 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h4 class="text-sm font-bold text-white">${dep.siteName}</h4>
+                                <span class="text-[10px] font-mono text-[#38BDF8] bg-[#0095FF]/15 px-2 py-0.5 rounded border border-[#0095FF]/30">${dep.id}</span>
+                                <span class="${isActive ? 'bg-amber-500/15 text-amber-300 border-amber-500/35' : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'} border text-[10px] font-semibold px-2.5 py-0.5 rounded-full">
+                                    ${dep.status}
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-400">Crew Lead: <span class="text-slate-200 font-medium">${dep.crewLead}</span> • Date: ${dep.date} • Units: ${dep.totalUnits}</p>
+                            <p class="text-[11px] text-slate-400 truncate max-w-xl">Manifest: ${dep.manifestSummary}</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 self-start sm:self-center">
+                            ${dep.photo ? `
+                                <button onclick="openDeployPhotoViewer('${dep.siteName} (${dep.id})', 'Crew Lead: ${dep.crewLead} • ${dep.date}', '${dep.photo}')" class="bg-[#0095FF]/15 hover:bg-[#0095FF]/25 text-[#38BDF8] border border-[#0095FF]/35 text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-image"></i> Staging Photo
+                                </button>
+                            ` : ''}
+                            ${isActive ? `
+                                <button onclick="openReturnAuditModal('${dep.id}')" class="bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-box-archive"></i> Mark Returned to Depot
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openDeployPhotoViewer(title, meta, imgUrl) {
+            document.getElementById('viewer-deploy-title').textContent = title;
+            document.getElementById('viewer-deploy-meta').textContent = meta;
+            document.getElementById('viewer-deploy-img').src = imgUrl;
+            document.getElementById('deploy-photo-viewer-modal').classList.remove('hidden');
+        }
+
+        // --- TAILBOARD RETURN AUDIT (AUTOMATICALLY FLAGS MISSING ITEMS) ---
+        function openReturnAuditModal(deploymentId) {
+            const dep = deployments.find(d => d.id === deploymentId);
+            if (!dep) return;
+            activeReturnDeploymentId = deploymentId;
+            document.getElementById('return-audit-subtitle').textContent = `${dep.siteName} • Crew Lead: ${dep.crewLead}`;
+
+            const depTools = tools.filter(t => (dep.toolIds || []).includes(t.id));
+            const container = document.getElementById('return-checklist-container');
+            container.innerHTML = depTools.map(t => `
+                <label class="p-3 flex items-center justify-between cursor-pointer hover:bg-[#071430]">
+                    <div class="flex items-center gap-2.5">
+                        <input type="checkbox" name="return-verified-tool" value="${t.id}" checked class="rounded text-emerald-500 focus:ring-emerald-500 bg-[#040D21] border-slate-700">
+                        <div>
+                            <p class="text-xs font-semibold text-slate-100">[${t.category}] ${t.name}</p>
+                            <p class="text-[10px] text-slate-400">Qty: ${t.qty} • ${t.set}</p>
+                        </div>
+                    </div>
+                    <span class="text-[10px] text-emerald-400 font-semibold">Accounted</span>
+                </label>
+            `).join('');
+
+            document.getElementById('return-audit-modal').classList.remove('hidden');
+        }
+
+        function closeReturnAuditModal() {
+            document.getElementById('return-audit-modal').classList.add('hidden');
+            activeReturnDeploymentId = null;
+        }
+
+        function confirmReturnAudit() {
+            const dep = deployments.find(d => d.id === activeReturnDeploymentId);
+            if (!dep) return;
+
+            const checkedIds = Array.from(document.querySelectorAll('input[name="return-verified-tool"]:checked')).map(cb => cb.value);
+            const missingIds = (dep.toolIds || []).filter(id => !checkedIds.includes(id));
+            const today = new Date().toISOString().slice(0, 10);
+
+            dep.status = 'Returned to Depot';
+
+            if (missingIds.length > 0) {
+                missingIds.forEach(mId => {
+                    const tool = tools.find(t => t.id === mId);
+                    if (tool) {
+                        tool.status = 'Missing';
+                        tool.timeline = tool.timeline || [];
+                        tool.timeline.unshift({
+                            date: today,
+                            status: 'Missing',
+                            note: `Unaccounted during return audit from ${dep.siteName} (${dep.crewLead})`
+                        });
+                        missingRecords.unshift({
+                            id: 'MIS-' + Date.now() + Math.floor(Math.random() * 99),
+                            toolId: tool.id,
+                            toolName: tool.name,
+                            category: tool.category,
+                            set: tool.set,
+                            qty: tool.qty,
+                            site: dep.siteName,
+                            crew: dep.crewLead,
+                            gapAction: 'Search Ongoing - Hold',
+                            notes: `Missing upon return from ${dep.id}`,
+                            date: today
+                        });
+                    }
+                });
+                showToast(`Return logged with ${missingIds.length} missing tool alert(s)!`, 'warning');
+            } else {
+                showToast(`100% of tools verified & returned from ${dep.siteName}`, 'success');
+            }
+
+            saveAllState();
+            updateDashboard();
+            renderDeploymentHistory();
+            renderToolsList();
+            closeReturnAuditModal();
+        }
+
+        // --- REPORTS, CHARTS & PROCUREMENT ---
+        function renderReports() {
+            // KPIs
+            const activeSites = deployments.filter(d => d.status === 'Active On-Site').length;
+            const totalDispatched = deployments.reduce((s, d) => s + (parseInt(d.totalUnits, 10) || 0), 0);
+            document.getElementById('rep-total-dispatches').textContent = deployments.length;
+            document.getElementById('rep-active-sites').textContent = activeSites;
+            document.getElementById('rep-dispatched-tools').textContent = totalDispatched;
+
+            // Deployment Table
+            const depBody = document.getElementById('deployment-report-table-body');
+            depBody.innerHTML = deployments.map(d => `
+                <tr class="hover:bg-[#0B1D42]/50 transition">
+                    <td class="p-3.5">
+                        <p class="font-bold text-slate-100">${d.siteName}</p>
+                        <p class="text-[10px] font-mono text-[#38BDF8]">${d.id}</p>
+                    </td>
+                    <td class="p-3.5">
+                        <p class="font-semibold text-slate-200">${d.crewLead}</p>
+                        <p class="text-[10px] text-slate-400">Issued by: ${d.issuedBy || 'Admin'}</p>
+                    </td>
+                    <td class="p-3.5 text-slate-300"><i class="fa-regular fa-calendar mr-1 text-slate-500"></i>${d.date}</td>
+                    <td class="p-3.5"><span class="bg-[#0095FF]/15 text-[#38BDF8] border border-[#0095FF]/35 px-2.5 py-1 rounded-md text-[10px] font-bold">${d.packageType}</span></td>
+                    <td class="p-3.5 text-slate-400 max-w-xs truncate">${d.manifestSummary}</td>
+                    <td class="p-3.5 text-center font-bold text-white">${d.totalUnits}</td>
+                    <td class="p-3.5 text-right">
+                        <span class="${d.status === 'Active On-Site' ? 'text-amber-300 bg-amber-500/15 border-amber-500/35' : 'text-emerald-300 bg-emerald-500/15 border-emerald-500/35'} border px-2.5 py-0.5 rounded-full text-[10px] font-semibold">
+                            ${d.status}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+
+            // Missing Report Table
+            const misBody = document.getElementById('missing-report-table-body');
+            if (missingRecords.length === 0) {
+                misBody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-500 text-xs">No missing tools recorded. All inventory sets accounted for.</td></tr>`;
+            } else {
+                misBody.innerHTML = missingRecords.map(r => `
+                    <tr class="hover:bg-[#0B1D42]/50 transition">
+                        <td class="p-3">
+                            <p class="font-semibold text-slate-200">[${r.category}] ${r.toolName}</p>
+                            <p class="text-[10px] text-slate-400">${r.set} • Logged ${r.date}</p>
+                        </td>
+                        <td class="p-3 text-center font-bold text-purple-400">${r.qty}</td>
+                        <td class="p-3">
+                            <p class="text-slate-200 font-medium">${r.site}</p>
+                            <p class="text-[10px] text-slate-400">${r.crew}</p>
+                        </td>
+                        <td class="p-3 text-slate-400 max-w-xs">${r.notes}</td>
+                        <td class="p-3 text-right space-x-2">
+                            <button onclick="resolveMissingRecord('${r.id}')" class="text-emerald-400 hover:text-emerald-300 font-semibold">Found</button>
+                            <button onclick="queueMissingToBuyList('${r.id}')" class="text-[#38BDF8] hover:text-white font-semibold">+ Reorder</button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            // Procurement Table
+            const buyBody = document.getElementById('procurement-table-body');
+            if (buyList.length === 0) {
+                buyBody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-slate-500 text-xs">Procurement buy list is empty.</td></tr>`;
+            } else {
+                buyBody.innerHTML = buyList.map(item => `
+                    <tr class="hover:bg-[#0B1D42]/50 transition">
+                        <td class="p-3 font-semibold text-slate-200">${item.name}</td>
+                        <td class="p-3 text-center font-bold text-[#38BDF8]">${item.qty}</td>
+                        <td class="p-3 text-slate-400">${item.reason}</td>
+                        <td class="p-3 text-right">
+                            <button onclick="removeBuyItem('${item.id}')" class="text-rose-400 hover:text-rose-300 font-semibold">Remove</button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            renderCharts();
+        }
+
+        function removeBuyItem(buyId) {
+            buyList = buyList.filter(b => b.id !== buyId);
+            saveAllState();
+            updateDashboard();
+            renderReports();
+            showToast('Removed item from Procurement Buy List', 'info');
+        }
+
+        function renderCharts() {
+            if (typeof Chart === 'undefined') return;
+            const opCount = tools.filter(t => t.status === 'Operational').reduce((s, t) => s + (parseInt(t.qty, 10) || 1), 0);
+            const maintCount = tools.filter(t => t.status === 'Maintenance').reduce((s, t) => s + (parseInt(t.qty, 10) || 1), 0);
+            const brokenCount = tools.filter(t => t.status === 'Broken').reduce((s, t) => s + (parseInt(t.qty, 10) || 1), 0);
+            const missingCount = missingRecords.reduce((s, r) => s + (parseInt(r.qty, 10) || 1), 0);
+
+            const ctx1 = document.getElementById('conditionChart');
+            if (ctx1) {
+                if (conditionChartInstance) conditionChartInstance.destroy();
+                conditionChartInstance = new Chart(ctx1, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Operational', 'In Service / Repair', 'Damaged / Broken', 'Missing / Gap'],
+                        datasets: [{
+                            data: [opCount, maintCount, brokenCount, missingCount],
+                            backgroundColor: ['#10B981', '#0095FF', '#F43F5E', '#A855F7'],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '62%',
+                        plugins: {
+                            legend: { position: 'top', labels: { color: '#CBD5E1', font: { size: 10 } } }
+                        }
+                    }
+                });
+            }
+
+            const setA = tools.filter(t => t.set === 'Set A').reduce((s, t) => s + (parseInt(t.qty, 10) || 1), 0);
+            const setB = tools.filter(t => t.set === 'Set B').reduce((s, t) => s + (parseInt(t.qty, 10) || 1), 0);
+            const depot = tools.filter(t => t.set !== 'Set A' && t.set !== 'Set B').reduce((s, t) => s + (parseInt(t.qty, 10) || 1), 0);
+
+            const ctx2 = document.getElementById('setChart');
+            if (ctx2) {
+                if (setChartInstance) setChartInstance.destroy();
+                setChartInstance = new Chart(ctx2, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Set A', 'Set B', 'Depot / Repair'],
+                        datasets: [{
+                            label: 'Units',
+                            data: [setA, setB, depot],
+                            backgroundColor: ['#0095FF', '#031E5C', '#38BDF8'],
+                            borderColor: ['#38BDF8', '#0095FF', '#7DD3FC'],
+                            borderWidth: 1,
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { ticks: { color: '#94A3B8', font: { size: 10 } }, grid: { color: 'rgba(148,163,184,0.1)' } },
+                            x: { ticks: { color: '#CBD5E1', font: { size: 11 } }, grid: { display: false } }
+                        }
+                    }
+                });
+            }
+        }
+
+        // --- EXCEL & CSV EXPORT / IMPORT ---
+        function exportToolsToExcel() {
+            if (typeof XLSX === 'undefined') {
+                showToast('Spreadsheet engine still loading, please retry.', 'warning');
+                return;
+            }
+            const rows = tools.map(t => ({
+                ID: t.id,
+                Category: t.category,
+                ToolName: t.name,
+                Set: t.set,
+                Quantity: t.qty,
+                Status: t.status
+            }));
+            const ws = XLSX.utils.json_to_sheet(rows);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'EPHEMERIS_Tools');
+            XLSX.writeFile(wb, `EPHEMERIS_Tools_Inventory_${new Date().toISOString().slice(0, 10)}.xlsx`);
+            showToast('Inventory exported to Excel (.xlsx)', 'success');
+        }
+
+        function downloadExcelTemplate() {
+            if (typeof XLSX === 'undefined') return;
+            const sample = [{ Category: 'Handtools', ToolName: 'Insulated Screwdriver Set', Set: 'Set A', Quantity: 2, Status: 'Operational' }];
+            const ws = XLSX.utils.json_to_sheet(sample);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Template');
+            XLSX.writeFile(wb, 'EPHEMERIS_Import_Template.xlsx');
+        }
+
+        function importToolsFromExcel(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file || typeof XLSX === 'undefined') return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                try {
+                    const wb = XLSX.read(e.target.result, { type: 'binary' });
+                    const sheet = wb.Sheets[wb.SheetNames[0]];
+                    const rows = XLSX.utils.sheet_to_json(sheet);
+                    const today = new Date().toISOString().slice(0, 10);
+                    let imported = 0;
+                    rows.forEach(r => {
+                        if (r.ToolName || r.Name) {
+                            tools.unshift({
+                                id: 'T-' + Math.floor(100 + Math.random() * 900),
+                                category: r.Category || 'Handtools',
+                                name: r.ToolName || r.Name,
+                                set: r.Set || 'Unassigned',
+                                qty: parseInt(r.Quantity || r.Qty, 10) || 1,
+                                status: r.Status || 'Operational',
+                                timeline: [{ date: today, status: r.Status || 'Operational', note: 'Imported via Excel' }]
+                            });
+                            imported++;
+                        }
+                    });
+                    saveAllState();
+                    updateDashboard();
+                    renderToolsList();
+                    showToast(`Imported ${imported} tool(s) from Excel`, 'success');
+                } catch (err) {
+                    showToast('Invalid Excel format. Download sample template to check columns.', 'error');
+                }
+            };
+            reader.readAsBinaryString(file);
+        }
+
+        function exportDeploymentReportExcel() {
+            if (typeof XLSX === 'undefined') return;
+            const rows = deployments.map(d => ({
+                DispatchID: d.id,
+                JobSite: d.siteName,
+                CrewLead: d.crewLead,
+                Date: d.date,
+                PackageType: d.packageType,
+                TotalUnits: d.totalUnits,
+                Status: d.status,
+                Manifest: d.manifestSummary
+            }));
+            const ws = XLSX.utils.json_to_sheet(rows);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Deployments');
+            XLSX.writeFile(wb, `EPHEMERIS_Deployments_${new Date().toISOString().slice(0, 10)}.xlsx`);
+            showToast('Deployment report exported to Excel', 'success');
+        }
+
+        function exportBuyList() {
+            const header = ['Tool Name,Quantity,Reason / Assessment'];
+            const lines = buyList.map(b => `"${b.name.replace(/"/g, '""')}",${b.qty},"${b.reason.replace(/"/g, '""')}"`);
+            const blob = new Blob([header.concat(lines).join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `EPHEMERIS_Buy_List_${new Date().toISOString().slice(0, 10)}.csv`;
+            link.click();
+            showToast('Procurement Buy List exported to CSV', 'success');
+        }
+
+        // --- BOOTSTRAP APP ON LOAD ---
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedUser = JSON.parse(localStorage.getItem(STORAGE_KEYS.USER) || 'null');
+            if (savedUser) {
+                document.getElementById('user-display-name').textContent = savedUser.displayName;
+                document.getElementById('user-display-role').textContent = savedUser.roleText;
+                document.getElementById('user-avatar').textContent = savedUser.initials;
+                document.getElementById('login-overlay').classList.add('hidden');
+            }
+            updateDashboard();
+            renderToolsList();
+            renderDeploymentHistory();
+            renderReports();
+        });
+    </script>
+</body>
+</html>
