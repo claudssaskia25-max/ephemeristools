@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -39,9 +40,6 @@
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
             background: rgba(0, 149, 255, 0.6);
         }
-        .ephemeris-gradient {
-            background: linear-gradient(135deg, #031E5C 0%, #0077E6 55%, #00A3FF 100%);
-        }
         .ephemeris-btn {
             background: linear-gradient(135deg, #0077E6 0%, #00A3FF 100%);
             color: #FFFFFF;
@@ -49,7 +47,6 @@
         .ephemeris-btn:hover {
             background: linear-gradient(135deg, #031E5C 0%, #0095FF 100%);
         }
-        /* Light Theme Mode for Auth Screen */
         #login-overlay.light-auth {
             background-color: rgba(241, 245, 249, 0.96);
         }
@@ -84,7 +81,6 @@
     <div id="login-overlay" class="fixed inset-0 bg-[#040D21]/95 backdrop-blur-md z-50 flex items-center justify-center p-4 transition-colors">
         <div id="login-card" class="bg-[#071430] border border-[#0095FF]/30 w-full max-w-md rounded-2xl shadow-2xl shadow-[#0095FF]/10 overflow-hidden p-6 space-y-5 relative transition-all">
             
-            <!-- Light/Night Theme Switcher Button -->
             <button type="button" onclick="toggleAuthTheme()" id="auth-theme-toggle" class="absolute top-4 right-4 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-[#0095FF]/30 bg-[#040D21]/80 text-[#38BDF8] hover:text-white flex items-center gap-1.5 transition">
                 <i id="theme-icon" class="fa-solid fa-sun"></i>
                 <span id="theme-text">Light Mode</span>
@@ -100,12 +96,9 @@
                                 <stop offset="100%" stop-color="#00B4FF"/>
                             </linearGradient>
                         </defs>
-                        <!-- Left Dark Navy Orbit Arc & Circuit Node -->
-                        <path d="M 185 45 C 145 12, 55 25, 38 82 C 26 122, 65 135, 98 130 C 68 126, 48 110, 56 80 L 106 80" fill="none" stroke="#031E5C" stroke-width="11" stroke-linecap="round"/>
                         <path d="M 186 46 C 142 8, 46 22, 34 82 C 24 126, 65 136, 98 130 C 70 125, 53 108, 58 76 C 65 36, 145 20, 186 46 Z" fill="#031E5C"/>
                         <rect x="48" y="71" width="56" height="8" fill="#031E5C"/>
                         <circle cx="106" cy="75" r="11" fill="#031E5C"/>
-                        <!-- Right Electric Azure Orbit Arc & Two Circuit Nodes -->
                         <path d="M 35 112 C 75 152, 188 132, 206 72 C 218 30, 178 15, 138 22 C 172 24, 194 42, 184 74 C 172 114, 78 138, 35 112 Z" fill="url(#ephBlueGrad)"/>
                         <rect x="148" y="56" width="46" height="8" fill="#0095FF"/>
                         <circle cx="148" cy="60" r="11" fill="#0095FF"/>
@@ -120,7 +113,6 @@
                 <p id="auth-subtitle" class="text-xs text-slate-400">Tools 2.0 • Inventory, Crew Deployment & Assessment</p>
             </div>
 
-            <!-- Auth Mode Toggle Tabs (Sign In / Sign Up) -->
             <div id="auth-tabs-container" class="flex bg-[#040D21] p-1 rounded-xl border border-[#0095FF]/25">
                 <button type="button" id="tab-signin-btn" onclick="toggleAuthMode('signin')" class="w-1/2 py-2 text-xs font-bold rounded-lg transition bg-[#0095FF]/20 text-[#38BDF8] border border-[#0095FF]/40">
                     Sign In
@@ -133,7 +125,7 @@
             <form onsubmit="handleLogin(event)" class="space-y-3.5">
                 <div id="signup-name-field" class="hidden">
                     <label class="auth-label block text-xs font-semibold text-slate-300 mb-1">Full Name / Technician Name *</label>
-                    <input type="text" id="login-fullname" placeholder="e.g. Engr. Alex Reyes" class="auth-input w-full bg-[#040D21] border border-slate-700/80 rounded-xl px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-[#0095FF]">
+                    <input type="text" id="login-fullname" placeholder="e.g. Engr. Vince" class="auth-input w-full bg-[#040D21] border border-slate-700/80 rounded-xl px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-[#0095FF]">
                 </div>
 
                 <div>
@@ -170,7 +162,6 @@
     <!-- Sidebar / Navigation -->
     <aside id="sidebar" class="fixed top-0 left-0 h-full w-64 bg-[#030A1A] border-r border-[#0095FF]/20 z-40 hidden md:flex flex-col justify-between">
         <div>
-            <!-- Header Logo -->
             <div class="p-4 border-b border-[#0095FF]/20 flex items-center justify-between">
                 <div class="flex items-center space-x-2.5 overflow-hidden">
                     <div class="w-11 h-9 rounded-xl bg-white p-1 flex items-center justify-center shadow-md shadow-[#0095FF]/20 flex-shrink-0">
@@ -196,7 +187,6 @@
                 </span>
             </div>
 
-            <!-- Navigation Links -->
             <nav class="p-4 space-y-1.5">
                 <button onclick="switchTab('home')" id="nav-home" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm transition text-[#38BDF8] bg-[#0095FF]/15 border border-[#0095FF]/35">
                     <i class="fa-solid fa-house w-5"></i>
@@ -303,16 +293,14 @@
 
         <!-- VIEW 1: HOME TAB -->
         <section id="tab-home" class="tab-content space-y-6">
-            <!-- Deployment Quick Action Banner -->
             <div class="bg-gradient-to-r from-[#031E5C]/80 via-[#0095FF]/15 to-[#071430] border border-[#0095FF]/35 rounded-2xl p-5 md:p-6 shadow-xl relative overflow-hidden">
                 <div class="relative z-10 max-w-2xl">
                     <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#0095FF]/15 border border-[#0095FF]/30 text-[#38BDF8] text-[10px] font-bold tracking-wider uppercase mb-2">
                         <span class="w-1.5 h-1.5 rounded-full bg-[#0095FF]"></span> EPHEMERIS FIELD OPERATIONS
                     </div>
                     <h2 class="text-xl md:text-2xl font-bold text-white mb-2">Send tools to a site</h2>
-                    <p class="text-slate-300 text-xs md:text-sm mb-4">Complete the 4-step dispatch checklist: Job Info, Tool Selection, Mandatory Photo Proof, & Crew Sign-out.</p>
+                    <p class="text-slate-300 text-xs md:text-sm mb-4">Complete the 4-step dispatch checklist: Job Info, Tool Selection, Mandatory Photo Proof, & Tailboard Return Photo Audit.</p>
                     
-                    <!-- 4 Steps Indicators -->
                     <div class="grid grid-cols-4 gap-2 mb-5">
                         <div class="bg-[#040D21]/80 border border-[#0095FF]/25 p-2 rounded-lg text-center">
                             <span class="text-[#38BDF8] font-bold text-xs">1</span>
@@ -328,7 +316,7 @@
                         </div>
                         <div class="bg-[#040D21]/80 border border-[#0095FF]/25 p-2 rounded-lg text-center">
                             <span class="text-[#38BDF8] font-bold text-xs">4</span>
-                            <p class="text-[10px] text-slate-300 font-medium truncate">Sign Out</p>
+                            <p class="text-[10px] text-slate-300 font-medium truncate">Return Proof</p>
                         </div>
                     </div>
 
@@ -365,7 +353,7 @@
                 </div>
                 <div class="bg-[#071430] border border-[#0095FF]/20 p-4 rounded-xl">
                     <p class="text-2xl md:text-3xl font-extrabold text-emerald-400" id="stat-onsite">0</p>
-                    <p class="text-[11px] text-slate-400 font-medium mt-1">On Site</p>
+                    <p class="text-[11px] text-slate-400 font-medium mt-1">Active On Site</p>
                 </div>
                 <div class="bg-[#071430] border border-[#0095FF]/20 p-4 rounded-xl">
                     <p class="text-2xl md:text-3xl font-extrabold text-rose-400" id="stat-repair">0</p>
@@ -421,7 +409,7 @@
             <div class="bg-[#071430] border border-[#0095FF]/20 rounded-2xl p-5 space-y-4">
                 <h3 class="font-bold text-sm text-slate-200 flex items-center gap-2">
                     <i class="fa-solid fa-clock-rotate-left text-[#0095FF]"></i>
-                    Recent Audit, Missing & Damage Log Timeline
+                    Recent Audit, Return Proof, Missing & Damage Timeline
                 </h3>
                 <div class="space-y-3 text-xs" id="recent-activity-list">
                     <!-- Populated via JS -->
@@ -501,7 +489,7 @@
             <div class="bg-[#071430] border border-[#0095FF]/20 rounded-2xl overflow-hidden">
                 <div class="p-4 border-b border-[#0095FF]/20 flex justify-between items-center bg-[#030A1A]">
                     <h3 class="font-bold text-xs text-slate-200 tracking-wider uppercase" id="tools-count-header">Tools Inventory List</h3>
-                    <span class="text-[10px] text-slate-400">Click tool for damage/missing assessments & timeline</span>
+                    <span class="text-[10px] text-slate-400">Click tool for damage/missing assessments & photo timeline</span>
                 </div>
                 <div class="divide-y divide-slate-800/80" id="tools-container">
                     <!-- Populated via JS -->
@@ -518,7 +506,7 @@
                         <p class="text-xs text-slate-400 mt-1">Assign full tool packages or pick individual tools and capture staging photo before checkout.</p>
                     </div>
                     <span class="text-xs bg-[#0095FF]/15 text-[#38BDF8] border border-[#0095FF]/35 font-semibold px-3 py-1 rounded-lg w-fit">
-                        <i class="fa-solid fa-clock-rotate-left mr-1"></i> Active History Tracking
+                        <i class="fa-solid fa-clock-rotate-left mr-1"></i> Active Site Tracking
                     </span>
                 </div>
 
@@ -527,11 +515,11 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Job Site Name / Location *</label>
-                            <input type="text" id="deploy-site-name" required placeholder="e.g. Ephemeris Solar Substation - Cavite" class="w-full bg-[#040D21] border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-[#0095FF]">
+                            <input type="text" id="deploy-site-name" required placeholder="e.g. Chanpateros Substation" class="w-full bg-[#040D21] border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-[#0095FF]">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Assigned Crew Lead *</label>
-                            <input type="text" id="deploy-crew-lead" required placeholder="e.g. Engr. Mark Santos" class="w-full bg-[#040D21] border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-[#0095FF]">
+                            <input type="text" id="deploy-crew-lead" required placeholder="e.g. Engr. Vince" class="w-full bg-[#040D21] border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-[#0095FF]">
                         </div>
                     </div>
 
@@ -576,13 +564,11 @@
                             <span id="individual-selected-count" class="text-[10px] bg-[#0095FF]/20 text-[#38BDF8] px-2 py-0.5 rounded-full border border-[#0095FF]/35">0 selected</span>
                         </div>
 
-                        <!-- Search Bar inside Individual Tools -->
                         <div class="relative">
                             <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-500 text-xs"></i>
                             <input type="text" id="individual-tool-search" oninput="renderIndividualPicker()" placeholder="Search tools to include..." class="w-full bg-[#071430] border border-slate-700/80 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-[#0095FF]">
                         </div>
 
-                        <!-- Scrollable Checkbox Picker List -->
                         <div class="max-h-60 overflow-y-auto custom-scrollbar border border-slate-800 rounded-xl divide-y divide-slate-800" id="individual-picker-list">
                             <!-- Populated via JS -->
                         </div>
@@ -628,12 +614,18 @@
                 </form>
             </div>
 
-            <!-- Deployment History Log List -->
+            <!-- Active On-Site Deployments Tracker (Automatically removes returned sites) -->
             <div class="bg-[#071430] border border-[#0095FF]/20 rounded-2xl p-6 space-y-4">
-                <h3 class="font-bold text-base text-white flex items-center gap-2">
-                    <i class="fa-solid fa-list-check text-[#0095FF]"></i>
-                    Deployment History & Active Sites Tracker
-                </h3>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-bold text-base text-white flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-[#0095FF]"></i>
+                            Active On-Site Deployments Tracker
+                        </h3>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Returned job sites are automatically cleared from here and archived with photo proof in Reports.</p>
+                    </div>
+                    <span id="active-deploy-badge" class="text-xs bg-[#0095FF]/15 text-[#38BDF8] border border-[#0095FF]/35 px-3 py-1 rounded-full font-semibold">0 Active Sites</span>
+                </div>
                 <div class="space-y-3" id="deployment-history-container">
                     <!-- Populated via JS -->
                 </div>
@@ -665,35 +657,26 @@
                 </div>
             </div>
 
-            <!-- SITE DEPLOYMENT SUMMARY REPORT SECTION -->
+            <!-- ACTIVE SITE DEPLOYMENT SUMMARY REPORT SECTION -->
             <div class="bg-[#071430] border border-[#0095FF]/20 rounded-2xl p-5 space-y-4">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#0095FF]/20 pb-3">
                     <div>
                         <h3 class="font-bold text-sm text-slate-100 flex items-center gap-2 tracking-wide">
                             <i class="fa-solid fa-truck-ramp-box text-[#0095FF]"></i>
-                            Site Deployment & Dispatch Summary Report
+                            Active Job Site Deployments Report
                         </h3>
-                        <p class="text-[11px] text-slate-400 mt-0.5">Comprehensive audit breakdown of tool dispatches, site allocations, and field crew status</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Live active job sites (automatically removed upon verified return) with staging photo proof</p>
                     </div>
-                    <div class="flex items-center space-x-2">
-                        <button onclick="exportDeploymentReportExcel()" class="bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-semibold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 shadow-sm">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="exportDeploymentReportExcel()" class="bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-xs font-semibold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 shadow-sm">
                             <i class="fa-solid fa-file-excel text-sm"></i>
-                            <span>Export Deployments (Excel)</span>
+                            <span>Export Deployments & Return Proof (Excel)</span>
                         </button>
                     </div>
                 </div>
 
                 <!-- KPI Metric Highlights -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div class="bg-[#040D21] border border-slate-800 p-4 rounded-xl flex items-center justify-between shadow-inner">
-                        <div>
-                            <p class="text-[11px] text-slate-400 font-medium uppercase tracking-wider">Total Dispatches</p>
-                            <p class="text-2xl font-extrabold text-white mt-1" id="rep-total-dispatches">0</p>
-                        </div>
-                        <div class="w-10 h-10 rounded-xl bg-[#071430] border border-slate-800 flex items-center justify-center text-slate-400">
-                            <i class="fa-solid fa-clipboard-list text-lg"></i>
-                        </div>
-                    </div>
                     <div class="bg-[#040D21] border border-slate-800 p-4 rounded-xl flex items-center justify-between shadow-inner">
                         <div>
                             <p class="text-[11px] text-slate-400 font-medium uppercase tracking-wider">Active Field Sites</p>
@@ -705,16 +688,25 @@
                     </div>
                     <div class="bg-[#040D21] border border-slate-800 p-4 rounded-xl flex items-center justify-between shadow-inner">
                         <div>
-                            <p class="text-[11px] text-slate-400 font-medium uppercase tracking-wider">Dispatched Equipment</p>
+                            <p class="text-[11px] text-slate-400 font-medium uppercase tracking-wider">Active Dispatched Units</p>
                             <p class="text-2xl font-extrabold text-emerald-400 mt-1" id="rep-dispatched-tools">0</p>
                         </div>
                         <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
                             <i class="fa-solid fa-boxes-packing text-lg"></i>
                         </div>
                     </div>
+                    <div class="bg-[#040D21] border border-slate-800 p-4 rounded-xl flex items-center justify-between shadow-inner">
+                        <div>
+                            <p class="text-[11px] text-slate-400 font-medium uppercase tracking-wider">Verified Returns Archived</p>
+                            <p class="text-2xl font-extrabold text-white mt-1" id="rep-returned-count">0</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-[#071430] border border-slate-800 flex items-center justify-center text-emerald-400">
+                            <i class="fa-solid fa-camera-rotate text-lg"></i>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Readable Summary Data Table -->
+                <!-- Active Job Sites Data Table -->
                 <div class="overflow-x-auto rounded-xl border border-slate-800">
                     <table class="w-full text-left text-xs">
                         <thead class="bg-[#030A1A] text-slate-400 uppercase text-[10px] font-bold border-b border-slate-800 tracking-wider">
@@ -723,12 +715,42 @@
                                 <th class="p-3.5">Crew Lead</th>
                                 <th class="p-3.5">Dispatch Date</th>
                                 <th class="p-3.5">Package Type</th>
-                                <th class="p-3.5">Equipment Manifest</th>
+                                <th class="p-3.5">Dispatch Photo Proof</th>
                                 <th class="p-3.5 text-center">Items Qty</th>
-                                <th class="p-3.5 text-right">Site Status</th>
+                                <th class="p-3.5 text-right">Action</th>
                             </tr>
                         </thead>
                         <tbody id="deployment-report-table-body" class="divide-y divide-slate-800/80 bg-[#040D21]/60">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- VERIFIED RETURNED DEPLOYMENTS & PHOTO PROOF ARCHIVE -->
+            <div class="bg-[#071430] border border-emerald-500/30 rounded-2xl p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                    <div>
+                        <h3 class="font-bold text-sm text-emerald-300 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                            Completed Returns & Photo Proof Archive
+                        </h3>
+                        <p class="text-[10px] text-slate-400">Cleared active job sites archived with mandatory dispatch & tailboard return photo proofs</p>
+                    </div>
+                    <span class="text-[11px] text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-lg font-semibold w-fit">Included in Excel Export</span>
+                </div>
+                <div class="overflow-x-auto rounded-xl border border-slate-800">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-[#030A1A] text-slate-400 uppercase text-[10px] font-bold">
+                            <tr>
+                                <th class="p-3">Returned Job Site & ID</th>
+                                <th class="p-3">Crew Lead & Return Date</th>
+                                <th class="p-3">Return Audit Summary</th>
+                                <th class="p-3 text-center">Dispatch Photo</th>
+                                <th class="p-3 text-center">Return Photo Proof</th>
+                            </tr>
+                        </thead>
+                        <tbody id="returned-archive-table-body" class="divide-y divide-slate-800/80 bg-[#040D21]/60">
                             <!-- Populated via JS -->
                         </tbody>
                     </table>
@@ -743,7 +765,7 @@
                             <i class="fa-solid fa-magnifying-glass-minus text-purple-400"></i>
                             Missing Tools & Unaccounted Inventory Report
                         </h3>
-                        <p class="text-[10px] text-slate-400">Audit trail of missing items, last site custody, and replacement status</p>
+                        <p class="text-[10px] text-slate-400">Audit trail of missing items, last site custody, return proof reference, and replacement status</p>
                     </div>
                     <div class="flex items-center gap-2">
                         <button onclick="copyMissingGapReport()" class="bg-[#040D21] hover:bg-slate-900 text-purple-300 border border-purple-500/30 text-xs font-semibold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5">
@@ -763,7 +785,7 @@
                                 <th class="p-3">Tool Name & Set</th>
                                 <th class="p-3 text-center">Missing Qty</th>
                                 <th class="p-3">Last Site / Crew Custody</th>
-                                <th class="p-3">Incident Notes</th>
+                                <th class="p-3">Incident Notes & Proof</th>
                                 <th class="p-3 text-right">Actions</th>
                             </tr>
                         </thead>
@@ -826,7 +848,6 @@
                 <div>
                     <label class="block text-xs font-medium text-slate-300 mb-1">Select Missing Tool *</label>
                     <select id="missing-tool-select" required onchange="syncMissingMaxQty()" class="w-full bg-[#040D21] border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-purple-500">
-                        <!-- Populated via JS -->
                     </select>
                 </div>
 
@@ -837,14 +858,14 @@
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-slate-300 mb-1">Last Known Location / Site *</label>
-                        <input type="text" id="missing-site" required placeholder="e.g. Solar Site Delta / Truck 2" class="w-full bg-[#040D21] border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-purple-500">
+                        <input type="text" id="missing-site" required placeholder="e.g. Chanpateros / Truck 2" class="w-full bg-[#040D21] border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-purple-500">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-medium text-slate-300 mb-1">Last Assigned Crew / Tech</label>
-                        <input type="text" id="missing-crew" placeholder="e.g. Engr. Alex Reyes" class="w-full bg-[#040D21] border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-purple-500">
+                        <input type="text" id="missing-crew" placeholder="e.g. Engr. Vince" class="w-full bg-[#040D21] border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-purple-500">
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-slate-300 mb-1">Immediate Gap Action *</label>
@@ -859,6 +880,18 @@
                 <div>
                     <label class="block text-xs font-medium text-slate-300 mb-1">Incident Details & Root Cause *</label>
                     <textarea id="missing-notes" required rows="3" placeholder="Describe when the item was last seen, pack-up check findings, or vehicle sweep notes..." class="w-full bg-[#040D21] border border-slate-700 rounded-lg p-3 text-xs text-slate-200 focus:outline-none focus:border-purple-500"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Empty Slot / Pack-up Photo Proof (Optional)</label>
+                    <div class="border-2 border-dashed border-slate-700 hover:border-purple-500/50 rounded-xl p-3 text-center cursor-pointer relative bg-[#040D21]/60">
+                        <input type="file" id="missing-photo-input" accept="image/*" capture="environment" onchange="previewMissingPhoto(event)" class="absolute inset-0 opacity-0 cursor-pointer">
+                        <div id="missing-photo-placeholder" class="space-y-1">
+                            <i class="fa-solid fa-camera text-lg text-purple-400"></i>
+                            <p class="text-xs text-slate-300 font-medium">Attach photo proof of empty kit slot / search log</p>
+                        </div>
+                        <img id="missing-photo-preview" alt="Missing tool proof" class="hidden max-h-36 mx-auto rounded-lg object-cover border border-purple-500/40">
+                    </div>
                 </div>
 
                 <label class="flex items-center space-x-2.5 bg-purple-500/10 border border-purple-500/30 p-3 rounded-xl cursor-pointer">
@@ -893,7 +926,6 @@
                 <div>
                     <label class="block text-xs font-medium text-slate-300 mb-1">Select Affected Tool *</label>
                     <select id="damage-tool-select" required class="w-full bg-[#040D21] border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-rose-500">
-                        <!-- Populated via JS -->
                     </select>
                 </div>
 
@@ -975,7 +1007,7 @@
 
                 <div>
                     <h4 class="text-xs font-bold text-slate-200 mb-3 flex items-center gap-2">
-                        <i class="fa-solid fa-timeline text-[#0095FF]"></i> Equipment History, Missing & Damage Reports
+                        <i class="fa-solid fa-timeline text-[#0095FF]"></i> Equipment History, Return Proofs, Missing & Damage Reports
                     </h4>
                     <div class="relative border-l border-slate-700 ml-3 space-y-4 text-xs" id="modal-timeline-container">
                         <!-- Populated via JS -->
@@ -1040,9 +1072,9 @@
         </div>
     </div>
 
-    <!-- TAILBOARD RETURN VERIFICATION MODAL (CATCHES MISSING TOOLS ON RETURN) -->
+    <!-- TAILBOARD RETURN VERIFICATION MODAL (MANDATORY RETURN PHOTO PROOF + AUTOMATIC JOBSITE CLEARANCE) -->
     <div id="return-audit-modal" class="fixed inset-0 bg-[#040D21]/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-[#071430] border border-[#0095FF]/40 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+        <div class="bg-[#071430] border border-[#0095FF]/40 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
             <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-[#030A1A]">
                 <div>
                     <h3 class="font-bold text-sm text-white">Tailboard Return & Missing Check</h3>
@@ -1052,38 +1084,91 @@
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
-            <div class="p-5 overflow-y-auto custom-scrollbar space-y-3 flex-1">
-                <p class="text-xs text-slate-300">Check all tools physically accounted for upon return. <span class="text-purple-300 font-semibold">Unchecked items will automatically be flagged as Missing.</span></p>
+            <div class="p-5 overflow-y-auto custom-scrollbar space-y-4 flex-1">
+                <p class="text-xs text-slate-300">Check all tools physically accounted for upon return. <span class="text-purple-300 font-semibold">Unchecked items will automatically be flagged as Missing.</span> Completing this audit automatically clears this active job site and archives the return proof to Reports & Excel.</p>
+                
+                <!-- Checklist -->
                 <div id="return-checklist-container" class="divide-y divide-slate-800 border border-slate-800 rounded-xl bg-[#040D21]"></div>
+
+                <!-- Mandatory Tailboard Return Photo Proof -->
+                <div class="space-y-2 bg-[#040D21] border border-emerald-500/35 p-4 rounded-xl">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-semibold text-slate-200">
+                            <i class="fa-solid fa-camera text-emerald-400 mr-1.5"></i>Tailboard Return Photo Proof *
+                        </label>
+                        <span id="return-photo-badge" class="text-[10px] bg-rose-500/15 text-rose-400 border border-rose-500/30 px-2 py-0.5 rounded-full font-semibold">Required</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400">Capture or upload a clear photo of the returned tools at depot/tailboard to prove condition & completeness (saved into Reports & Excel).</p>
+
+                    <div id="return-photo-dropzone" class="border-2 border-dashed border-slate-700 hover:border-emerald-500/70 rounded-xl p-4 text-center cursor-pointer relative bg-[#071430]/60 transition">
+                        <input type="file" id="return-photo-input" accept="image/*" capture="environment" onchange="previewReturnPhoto(event)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                        <div id="return-photo-placeholder" class="space-y-1.5 py-2">
+                            <div class="w-10 h-10 rounded-full bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-400 mx-auto">
+                                <i class="fa-solid fa-camera text-base"></i>
+                            </div>
+                            <p class="text-xs text-slate-200 font-semibold">Tap to Take Return Proof Photo or Upload</p>
+                            <p class="text-[10px] text-slate-500">Mandatory to clear active job site & log return</p>
+                        </div>
+                        <div id="return-photo-preview-wrap" class="hidden relative z-20 space-y-2">
+                            <img id="return-photo-preview" alt="Return proof photo" class="max-h-44 mx-auto rounded-lg object-cover border border-emerald-500/40 shadow-lg">
+                            <div class="flex items-center justify-center gap-2">
+                                <span id="return-photo-filename" class="text-[11px] text-emerald-400 font-medium truncate max-w-[200px]">return_proof.jpg</span>
+                                <button type="button" onclick="clearReturnPhoto(event)" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 text-[10px] font-semibold">
+                                    <i class="fa-solid fa-trash-can mr-1"></i>Retake
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="p-4 border-t border-slate-800 bg-[#030A1A] flex justify-end gap-2">
                 <button onclick="closeReturnAuditModal()" class="bg-slate-800 text-slate-300 text-xs px-4 py-2 rounded-lg font-medium">Cancel</button>
-                <button onclick="confirmReturnAudit()" class="ephemeris-btn text-xs font-bold px-4 py-2 rounded-lg">Complete Return & Log Gaps</button>
+                <button onclick="confirmReturnAudit()" class="ephemeris-btn text-xs font-bold px-4 py-2 rounded-lg flex items-center gap-1.5">
+                    <i class="fa-solid fa-check-double"></i>
+                    <span>Verify Proof, Clear Site & Log Return</span>
+                </button>
             </div>
         </div>
     </div>
 
-    <!-- PRE-DEPLOYMENT PHOTO VIEWER MODAL -->
+    <!-- PHOTO VIEWER MODAL (DISPATCH & RETURN PROOFS) -->
     <div id="deploy-photo-viewer-modal" class="fixed inset-0 bg-[#040D21]/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-[#071430] border border-[#0095FF]/35 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden">
             <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-[#030A1A]">
                 <div>
-                    <h3 id="viewer-deploy-title" class="font-bold text-sm text-slate-100">Pre-Deployment Verification Photo</h3>
+                    <h3 id="viewer-deploy-title" class="font-bold text-sm text-slate-100">Verification Photo Proof</h3>
                     <p id="viewer-deploy-meta" class="text-[11px] text-slate-400">Site & Crew Details</p>
                 </div>
                 <button onclick="document.getElementById('deploy-photo-viewer-modal').classList.add('hidden')" class="text-slate-400 hover:text-white p-1">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
-            <div class="p-4 bg-[#040D21] flex justify-center">
-                <img id="viewer-deploy-img" src="" alt="Deployment Proof" class="max-h-[65vh] rounded-xl border border-slate-800 object-contain">
+            <div class="p-4 bg-[#040D21] flex flex-col items-center space-y-3">
+                <img id="viewer-deploy-img" src="" alt="Deployment Proof" class="max-h-[60vh] rounded-xl border border-slate-800 object-contain">
+                <a id="viewer-deploy-download" href="#" download="EPHEMERIS_Proof.jpg" class="text-xs text-[#38BDF8] hover:underline font-semibold flex items-center gap-1.5">
+                    <i class="fa-solid fa-download"></i> Download Full Proof Image
+                </a>
             </div>
         </div>
     </div>
 
-    <!-- COMPLETE APPLICATION LOGIC (SELF-CONTAINED, ZERO EXTERNAL ERRORS) -->
+    <!-- COMPLETE APPLICATION LOGIC -->
     <script>
-        // --- TOAST NOTIFICATIONS (REPLACES NATIVE ALERTS) ---
+        // --- SAFE ESCAPING HELPER ---
+        function escHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function escAttr(str) {
+            return String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        }
+
+        // --- TOAST NOTIFICATIONS ---
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
             if (!container) return;
@@ -1101,13 +1186,45 @@
             };
             const toast = document.createElement('div');
             toast.className = `pointer-events-auto border px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-xs font-medium transition-all duration-300 ${colors[type] || colors.info}`;
-            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-sm"></i><span class="flex-1">${message}</span>`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-sm"></i><span class="flex-1">${escHtml(message)}</span>`;
             container.appendChild(toast);
             setTimeout(() => {
                 toast.style.opacity = '0';
                 toast.style.transform = 'translateY(-6px)';
                 setTimeout(() => toast.remove(), 300);
-            }, 3500);
+            }, 3600);
+        }
+
+        // --- IMAGE COMPRESSION HELPER ---
+        function compressImageFile(file, callback) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 800;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    callback(canvas.toDataURL('image/jpeg', 0.72));
+                };
+                img.onerror = function() {
+                    showToast('Could not process image file. Please choose a valid photo.', 'error');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
         }
 
         // --- INITIAL SEED DATA ---
@@ -1136,11 +1253,11 @@
 
         const DEFAULT_DEPLOYMENTS = [
             {
-                id: 'DEP-2026-001',
-                siteName: 'Solar Substation - Site Delta',
-                crewLead: 'Engr. Alex Reyes',
+                id: 'DEP-2026-002',
+                siteName: 'Chanpateros',
+                crewLead: 'Engr. Vince',
                 issuedBy: 'Admin User',
-                date: '2026-11-02',
+                date: '2026-12-01',
                 mode: 'Package',
                 packageType: 'Set A',
                 toolIds: ['T-001', 'T-002', 'T-003', 'T-004', 'T-005', 'T-006', 'T-007', 'T-008', 'T-009'],
@@ -1160,29 +1277,61 @@
 
         // --- PERSISTENT STORAGE STATE ---
         const STORAGE_KEYS = {
-            TOOLS: 'ephemeris_tools_v2',
-            DEPLOYMENTS: 'ephemeris_deployments_v2',
-            BUY_LIST: 'ephemeris_buylist_v2',
-            MISSING: 'ephemeris_missing_v2',
-            USER: 'ephemeris_user_v2'
+            TOOLS: 'ephemeris_tools_v3',
+            DEPLOYMENTS: 'ephemeris_deployments_v3',
+            RETURNED_ARCHIVE: 'ephemeris_returned_archive_v3',
+            BUY_LIST: 'ephemeris_buylist_v3',
+            MISSING: 'ephemeris_missing_v3',
+            USER: 'ephemeris_user_v3'
         };
 
-        let tools = JSON.parse(localStorage.getItem(STORAGE_KEYS.TOOLS) || 'null') || structuredClone(DEFAULT_TOOLS);
-        let deployments = JSON.parse(localStorage.getItem(STORAGE_KEYS.DEPLOYMENTS) || 'null') || structuredClone(DEFAULT_DEPLOYMENTS);
-        let buyList = JSON.parse(localStorage.getItem(STORAGE_KEYS.BUY_LIST) || 'null') || structuredClone(DEFAULT_BUY_LIST);
-        let missingRecords = JSON.parse(localStorage.getItem(STORAGE_KEYS.MISSING) || '[]');
+        function loadJsonSafe(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        let tools = loadJsonSafe(STORAGE_KEYS.TOOLS, structuredClone(DEFAULT_TOOLS));
+        let deployments = loadJsonSafe(STORAGE_KEYS.DEPLOYMENTS, structuredClone(DEFAULT_DEPLOYMENTS));
+        let returnedArchive = loadJsonSafe(STORAGE_KEYS.RETURNED_ARCHIVE, []);
+        let buyList = loadJsonSafe(STORAGE_KEYS.BUY_LIST, structuredClone(DEFAULT_BUY_LIST));
+        let missingRecords = loadJsonSafe(STORAGE_KEYS.MISSING, []);
+
         let selectedToolId = null;
         let pendingDeploymentPhotoDataUrl = null;
+        let pendingReturnPhotoDataUrl = null;
         let pendingDamagePhotoDataUrl = null;
+        let pendingMissingPhotoDataUrl = null;
         let activeReturnDeploymentId = null;
         let conditionChartInstance = null;
         let setChartInstance = null;
 
         function saveAllState() {
-            localStorage.setItem(STORAGE_KEYS.TOOLS, JSON.stringify(tools));
-            localStorage.setItem(STORAGE_KEYS.DEPLOYMENTS, JSON.stringify(deployments));
-            localStorage.setItem(STORAGE_KEYS.BUY_LIST, JSON.stringify(buyList));
-            localStorage.setItem(STORAGE_KEYS.MISSING, JSON.stringify(missingRecords));
+            try {
+                localStorage.setItem(STORAGE_KEYS.TOOLS, JSON.stringify(tools));
+                localStorage.setItem(STORAGE_KEYS.DEPLOYMENTS, JSON.stringify(deployments));
+                localStorage.setItem(STORAGE_KEYS.RETURNED_ARCHIVE, JSON.stringify(returnedArchive));
+                localStorage.setItem(STORAGE_KEYS.BUY_LIST, JSON.stringify(buyList));
+                localStorage.setItem(STORAGE_KEYS.MISSING, JSON.stringify(missingRecords));
+            } catch (err) {
+                showToast('Storage quota reached: Export Excel backup and clear older archived photos if needed.', 'warning');
+            }
+        }
+
+        function getNextDispatchId() {
+            const allIds = [...deployments, ...returnedArchive].map(d => d.id || '');
+            let maxSeq = 2;
+            allIds.forEach(id => {
+                const match = id.match(/(\d+)$/);
+                if (match) {
+                    const num = parseInt(match[1], 10);
+                    if (!isNaN(num) && num > maxSeq) maxSeq = num;
+                }
+            });
+            return `DEP-${new Date().getFullYear()}-${String(maxSeq + 1).padStart(3, '0')}`;
         }
 
         // --- AUTHENTICATION & THEME ---
@@ -1230,7 +1379,9 @@
             document.getElementById('user-display-role').textContent = roleText;
             document.getElementById('user-avatar').textContent = initials;
 
-            localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify({ displayName, roleText, initials }));
+            try {
+                localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify({ displayName, roleText, initials }));
+            } catch (e) {}
             document.getElementById('login-overlay').classList.add('hidden');
             showToast(`Welcome to EPHEMERIS Tools 2.0, ${displayName}`, 'success');
         }
@@ -1250,7 +1401,7 @@
                 home: 'Dashboard Overview',
                 tools: 'Tools Inventory & Gap Resolution',
                 deploy: 'Site Deployments & Dispatch',
-                reports: 'Reports, Procurement & Analytics'
+                reports: 'Reports, Return Proofs & Analytics'
             };
             document.getElementById('page-title').textContent = titles[tabName] || 'Dashboard';
 
@@ -1283,7 +1434,7 @@
             const totalUnits = tools.reduce((sum, t) => sum + (parseInt(t.qty, 10) || 1), 0);
             const setAUnits = tools.filter(t => t.set === 'Set A').reduce((sum, t) => sum + (parseInt(t.qty, 10) || 1), 0);
             const setBUnits = tools.filter(t => t.set === 'Set B').reduce((sum, t) => sum + (parseInt(t.qty, 10) || 1), 0);
-            const onSiteUnits = deployments.filter(d => d.status === 'Active On-Site').reduce((sum, d) => sum + (parseInt(d.totalUnits, 10) || 0), 0);
+            const onSiteUnits = deployments.reduce((sum, d) => sum + (parseInt(d.totalUnits, 10) || 0), 0);
             const repairBrokenUnits = tools.filter(t => t.status === 'Maintenance' || t.status === 'Broken').reduce((sum, t) => sum + (parseInt(t.qty, 10) || 1), 0);
             const missingUnits = missingRecords.reduce((sum, r) => sum + (parseInt(r.qty, 10) || 1), 0);
             const toBuyUnits = buyList.reduce((sum, b) => sum + (parseInt(b.qty, 10) || 1), 0);
@@ -1311,12 +1462,23 @@
             const timelineEl = document.getElementById('recent-activity-list');
             const events = [];
 
+            returnedArchive.forEach(ret => {
+                events.push({
+                    title: `Site Returned & Cleared: ${ret.siteName} (${ret.id})`,
+                    note: `${ret.auditSummary} • Crew: ${ret.crewLead}`,
+                    date: ret.returnedDate,
+                    status: 'Returned',
+                    photo: ret.returnPhoto || ''
+                });
+            });
+
             missingRecords.forEach(m => {
                 events.push({
                     title: `${m.toolName} (x${m.qty})`,
                     note: `${m.notes} • Last seen: ${m.site} (${m.crew})`,
                     date: m.date,
-                    status: 'Missing'
+                    status: 'Missing',
+                    photo: m.photo || ''
                 });
             });
 
@@ -1328,7 +1490,8 @@
                             title: t.name,
                             note: latest.note,
                             date: latest.date,
-                            status: latest.status
+                            status: latest.status,
+                            photo: latest.photo || ''
                         });
                     }
                 }
@@ -1338,12 +1501,14 @@
             timelineEl.innerHTML = events.slice(0, 6).map(ev => {
                 const badgeMap = {
                     Operational: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
+                    Returned: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
                     Maintenance: 'bg-[#0095FF]/15 text-[#38BDF8] border-[#0095FF]/40',
                     Broken: 'bg-rose-500/15 text-rose-300 border-rose-500/40',
                     Missing: 'bg-purple-500/15 text-purple-300 border-purple-500/40'
                 };
                 const dotMap = {
                     Operational: 'bg-emerald-400',
+                    Returned: 'bg-emerald-400',
                     Maintenance: 'bg-[#0095FF]',
                     Broken: 'bg-rose-400',
                     Missing: 'bg-purple-400'
@@ -1353,13 +1518,14 @@
                         <div class="flex items-start gap-2.5">
                             <span class="w-2 h-2 rounded-full ${dotMap[ev.status] || 'bg-[#0095FF]'} mt-1.5 flex-shrink-0"></span>
                             <div>
-                                <p class="font-bold text-slate-100">${ev.title}</p>
-                                <p class="text-slate-400 mt-0.5">${ev.note}</p>
+                                <p class="font-bold text-slate-100">${escHtml(ev.title)}</p>
+                                <p class="text-slate-400 mt-0.5">${escHtml(ev.note)}</p>
+                                ${ev.photo ? `<button onclick="openPhotoViewer('${escAttr(ev.title)}', '${escAttr(ev.date)} • Proof Evidence', '${escAttr(ev.photo)}')" class="mt-1.5 inline-flex items-center gap-1 text-[10px] text-[#38BDF8] hover:underline font-semibold"><i class="fa-solid fa-camera"></i> View Photo Proof</button>` : ''}
                             </div>
                         </div>
                         <div class="text-right flex-shrink-0">
-                            <span class="text-[10px] text-slate-500 block mb-1">${ev.date}</span>
-                            <span class="${badgeMap[ev.status] || badgeMap.Operational} border text-[10px] font-semibold px-2.5 py-0.5 rounded-full">${ev.status}</span>
+                            <span class="text-[10px] text-slate-500 block mb-1">${escHtml(ev.date)}</span>
+                            <span class="${badgeMap[ev.status] || badgeMap.Operational} border text-[10px] font-semibold px-2.5 py-0.5 rounded-full">${escHtml(ev.status)}</span>
                         </div>
                     </div>
                 `;
@@ -1379,17 +1545,22 @@
                         <div class="space-y-0.5">
                             <div class="flex flex-wrap items-center gap-2">
                                 <span class="bg-purple-500/20 text-purple-300 border border-purple-500/30 text-[10px] font-bold px-2 py-0.5 rounded">x${r.qty}</span>
-                                <p class="text-xs font-bold text-slate-100">[${r.category}] ${r.toolName}</p>
-                                <span class="text-[10px] text-slate-400">• ${r.set}</span>
+                                <p class="text-xs font-bold text-slate-100">[${escHtml(r.category)}] ${escHtml(r.toolName)}</p>
+                                <span class="text-[10px] text-slate-400">• ${escHtml(r.set)}</span>
                             </div>
-                            <p class="text-[11px] text-slate-400">Last Site: <span class="text-slate-200 font-medium">${r.site}</span> (${r.crew}) • ${r.date}</p>
-                            <p class="text-[11px] text-purple-300/90 italic">"${r.notes}"</p>
+                            <p class="text-[11px] text-slate-400">Last Site: <span class="text-slate-200 font-medium">${escHtml(r.site)}</span> (${escHtml(r.crew)}) • ${escHtml(r.date)}</p>
+                            <p class="text-[11px] text-purple-300/90 italic">"${escHtml(r.notes)}"</p>
                         </div>
-                        <div class="flex items-center gap-1.5 self-end sm:self-center">
-                            <button onclick="resolveMissingRecord('${r.id}')" class="bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg transition">
+                        <div class="flex flex-wrap items-center gap-1.5 self-end sm:self-center">
+                            ${r.photo ? `
+                                <button onclick="openPhotoViewer('${escAttr(r.toolName)} — Missing/Return Proof', '${escAttr(r.site)} • ${escAttr(r.date)}', '${escAttr(r.photo)}')" class="bg-[#0095FF]/15 hover:bg-[#0095FF]/25 text-[#38BDF8] border border-[#0095FF]/35 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg transition">
+                                    <i class="fa-solid fa-camera mr-1"></i>Proof
+                                </button>
+                            ` : ''}
+                            <button onclick="resolveMissingRecord('${escAttr(r.id)}')" class="bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg transition">
                                 <i class="fa-solid fa-check mr-1"></i>Mark Found
                             </button>
-                            <button onclick="queueMissingToBuyList('${r.id}')" class="bg-[#0095FF]/15 hover:bg-[#0095FF]/25 text-[#38BDF8] border border-[#0095FF]/35 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg transition">
+                            <button onclick="queueMissingToBuyList('${escAttr(r.id)}')" class="bg-[#0095FF]/15 hover:bg-[#0095FF]/25 text-[#38BDF8] border border-[#0095FF]/35 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg transition">
                                 + Buy List
                             </button>
                         </div>
@@ -1429,21 +1600,21 @@
             };
 
             container.innerHTML = filtered.map(t => `
-                <div onclick="openTimelineModal('${t.id}')" class="p-4 hover:bg-[#0B1D42]/60 transition flex items-center justify-between gap-3 cursor-pointer">
+                <div onclick="openTimelineModal('${escAttr(t.id)}')" class="p-4 hover:bg-[#0B1D42]/60 transition flex items-center justify-between gap-3 cursor-pointer">
                     <div class="flex items-center space-x-3 min-w-0">
                         <div class="w-10 h-10 rounded-xl bg-[#040D21] border border-[#0095FF]/25 flex items-center justify-center font-bold text-xs text-[#38BDF8] flex-shrink-0">
                             x${t.qty}
                         </div>
                         <div class="min-w-0">
-                            <p class="text-xs font-bold text-slate-100 truncate">[${t.category}] ${t.name}</p>
-                            <p class="text-[11px] text-slate-400 mt-0.5">${t.set} • ${(t.timeline || []).length} timeline log(s)</p>
+                            <p class="text-xs font-bold text-slate-100 truncate">[${escHtml(t.category)}] ${escHtml(t.name)}</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">${escHtml(t.set)} • ${(t.timeline || []).length} timeline log(s)</p>
                         </div>
                     </div>
                     <div class="flex items-center space-x-2 flex-shrink-0">
                         <span class="${statusBadge[t.status] || statusBadge.Operational} border text-[11px] font-semibold px-3 py-1 rounded-full">
-                            ${t.status}
+                            ${escHtml(t.status)}
                         </span>
-                        <button onclick="event.stopPropagation(); deleteToolById('${t.id}')" title="Delete Tool" class="text-slate-500 hover:text-rose-400 p-2 rounded-lg transition">
+                        <button onclick="event.stopPropagation(); deleteToolById('${escAttr(t.id)}')" title="Delete Tool" class="text-slate-500 hover:text-rose-400 p-2 rounded-lg transition">
                             <i class="fa-solid fa-trash-can text-xs"></i>
                         </button>
                     </div>
@@ -1475,11 +1646,11 @@
                     <span class="w-2.5 h-2.5 rounded-full bg-[#0095FF] absolute -left-[21px] top-1 ring-4 ring-[#071430]"></span>
                     <div class="bg-[#040D21] border border-slate-800 p-3 rounded-xl space-y-1.5">
                         <div class="flex justify-between items-center">
-                            <span class="font-bold text-[#38BDF8]">${entry.status}</span>
-                            <span class="text-[10px] text-slate-500">${entry.date}</span>
+                            <span class="font-bold text-[#38BDF8]">${escHtml(entry.status)}</span>
+                            <span class="text-[10px] text-slate-500">${escHtml(entry.date)}</span>
                         </div>
-                        <p class="text-slate-300">${entry.note}</p>
-                        ${entry.photo ? `<img src="${entry.photo}" alt="Evidence" class="max-h-36 rounded-lg border border-slate-700 mt-2">` : ''}
+                        <p class="text-slate-300">${escHtml(entry.note)}</p>
+                        ${entry.photo ? `<img src="${entry.photo}" alt="Evidence" onclick="openPhotoViewer('${escAttr(tool.name)}', '${escAttr(entry.status)} • ${escAttr(entry.date)}', '${escAttr(entry.photo)}')" class="max-h-36 rounded-lg border border-slate-700 mt-2 cursor-pointer hover:opacity-90">` : ''}
                     </div>
                 </div>
             `).join('');
@@ -1522,6 +1693,7 @@
                         crew: 'Depot / Unassigned',
                         gapAction: 'Search Ongoing - Hold',
                         notes: 'Flagged missing during inventory status review',
+                        photo: '',
                         date: today
                     });
                 }
@@ -1571,7 +1743,7 @@
             const today = new Date().toISOString().slice(0, 10);
 
             tools.unshift({
-                id: 'T-' + Math.floor(100 + Math.random() * 900),
+                id: 'T-' + Date.now().toString().slice(-5),
                 name,
                 category,
                 set,
@@ -1591,17 +1763,36 @@
         // --- REPORT MISSING TOOL WORKFLOW ---
         function openMissingReportModal(preselectToolId) {
             const select = document.getElementById('missing-tool-select');
+            if (tools.length === 0) {
+                showToast('No tools in inventory to report.', 'warning');
+                return;
+            }
             select.innerHTML = tools.map(t => `
-                <option value="${t.id}" data-qty="${t.qty}" ${preselectToolId === t.id ? 'selected' : ''}>
-                    [${t.category}] ${t.name} (${t.set} • Qty: ${t.qty})
+                <option value="${escAttr(t.id)}" data-qty="${t.qty}" ${preselectToolId === t.id ? 'selected' : ''}>
+                    [${escHtml(t.category)}] ${escHtml(t.name)} (${escHtml(t.set)} • Qty: ${t.qty})
                 </option>
             `).join('');
             syncMissingMaxQty();
+            pendingMissingPhotoDataUrl = null;
+            document.getElementById('missing-photo-preview').classList.add('hidden');
+            document.getElementById('missing-photo-placeholder').classList.remove('hidden');
             document.getElementById('missing-report-modal').classList.remove('hidden');
         }
 
         function closeMissingReportModal() {
             document.getElementById('missing-report-modal').classList.add('hidden');
+        }
+
+        function previewMissingPhoto(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            compressImageFile(file, dataUrl => {
+                pendingMissingPhotoDataUrl = dataUrl;
+                const img = document.getElementById('missing-photo-preview');
+                img.src = dataUrl;
+                img.classList.remove('hidden');
+                document.getElementById('missing-photo-placeholder').classList.add('hidden');
+            });
         }
 
         function syncMissingMaxQty() {
@@ -1634,7 +1825,8 @@
             tool.timeline.unshift({
                 date: today,
                 status: 'Missing',
-                note: `MISSING (${missingQty}x) at ${site} (${crew}): ${notes} [${gapAction}]`
+                note: `MISSING (${missingQty}x) at ${site} (${crew}): ${notes} [${gapAction}]`,
+                photo: pendingMissingPhotoDataUrl || ''
             });
 
             missingRecords.unshift({
@@ -1648,6 +1840,7 @@
                 crew,
                 gapAction,
                 notes,
+                photo: pendingMissingPhotoDataUrl || '',
                 date: today
             });
 
@@ -1734,7 +1927,11 @@
         // --- DAMAGE REPORT WORKFLOW ---
         function openDamageReportModal() {
             const select = document.getElementById('damage-tool-select');
-            select.innerHTML = tools.map(t => `<option value="${t.id}">[${t.category}] ${t.name} (${t.set})</option>`).join('');
+            if (tools.length === 0) {
+                showToast('No tools in inventory to report.', 'warning');
+                return;
+            }
+            select.innerHTML = tools.map(t => `<option value="${escAttr(t.id)}">[${escHtml(t.category)}] ${escHtml(t.name)} (${escHtml(t.set)})</option>`).join('');
             pendingDamagePhotoDataUrl = null;
             document.getElementById('damage-photo-preview').classList.add('hidden');
             document.getElementById('damage-photo-placeholder').classList.remove('hidden');
@@ -1748,15 +1945,13 @@
         function previewDamagePhoto(event) {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = e => {
-                pendingDamagePhotoDataUrl = e.target.result;
+            compressImageFile(file, dataUrl => {
+                pendingDamagePhotoDataUrl = dataUrl;
                 const img = document.getElementById('damage-photo-preview');
-                img.src = pendingDamagePhotoDataUrl;
+                img.src = dataUrl;
                 img.classList.remove('hidden');
                 document.getElementById('damage-photo-placeholder').classList.add('hidden');
-            };
-            reader.readAsDataURL(file);
+            });
         }
 
         function handleDamageReportSubmit(event) {
@@ -1821,7 +2016,7 @@
             const gaps = missingRecords.filter(r => r.set === setVal);
             if (gaps.length > 0) {
                 const count = gaps.reduce((s, g) => s + (parseInt(g.qty, 10) || 1), 0);
-                warnText.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-purple-400 mr-1.5"></i><strong>${setVal} Gap Alert:</strong> ${count} tool unit(s) currently reported missing from this package.`;
+                warnText.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-purple-400 mr-1.5"></i><strong>${escHtml(setVal)} Gap Alert:</strong> ${count} tool unit(s) currently reported missing from this package.`;
                 warnBox.classList.remove('hidden');
             } else {
                 warnBox.classList.add('hidden');
@@ -1833,13 +2028,19 @@
             const operationalTools = tools.filter(t => t.status === 'Operational' && (t.name.toLowerCase().includes(search) || t.category.toLowerCase().includes(search)));
             const container = document.getElementById('individual-picker-list');
 
+            if (operationalTools.length === 0) {
+                container.innerHTML = `<div class="p-4 text-center text-slate-500 text-xs">No operational tools available matching search.</div>`;
+                updatePickedCount();
+                return;
+            }
+
             container.innerHTML = operationalTools.map(t => `
                 <label class="p-3 flex items-center justify-between hover:bg-[#071430] cursor-pointer">
                     <div class="flex items-center gap-2.5">
-                        <input type="checkbox" name="picked-tool" value="${t.id}" onchange="updatePickedCount()" class="rounded text-[#0095FF] focus:ring-[#0095FF] bg-[#040D21] border-slate-700">
+                        <input type="checkbox" name="picked-tool" value="${escAttr(t.id)}" onchange="updatePickedCount()" class="rounded text-[#0095FF] focus:ring-[#0095FF] bg-[#040D21] border-slate-700">
                         <div>
-                            <p class="text-xs font-semibold text-slate-200">[${t.category}] ${t.name}</p>
-                            <p class="text-[10px] text-slate-400">${t.set} • Available: ${t.qty}</p>
+                            <p class="text-xs font-semibold text-slate-200">[${escHtml(t.category)}] ${escHtml(t.name)}</p>
+                            <p class="text-[10px] text-slate-400">${escHtml(t.set)} • Available: ${t.qty}</p>
                         </div>
                     </div>
                     <span class="text-[10px] font-bold text-emerald-400">Ready</span>
@@ -1856,45 +2057,21 @@
         function previewDeploymentPhoto(event) {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
+            compressImageFile(file, dataUrl => {
+                pendingDeploymentPhotoDataUrl = dataUrl;
+                document.getElementById('deploy-photo-preview').src = dataUrl;
+                document.getElementById('deploy-photo-filename').textContent = file.name || 'staged_tools.jpg';
+                document.getElementById('deploy-photo-placeholder').classList.add('hidden');
+                document.getElementById('deploy-photo-preview-wrap').classList.remove('hidden');
 
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = new Image();
-                img.onload = function() {
-                    const canvas = document.createElement('canvas');
-                    const maxDim = 900;
-                    let w = img.width;
-                    let h = img.height;
-                    if (w > maxDim || h > maxDim) {
-                        if (w > h) {
-                            h = Math.round((h * maxDim) / w);
-                            w = maxDim;
-                        } else {
-                            w = Math.round((w * maxDim) / h);
-                            h = maxDim;
-                        }
-                    }
-                    canvas.width = w;
-                    canvas.height = h;
-                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                const badge = document.getElementById('deploy-photo-badge');
+                badge.textContent = 'Photo Verified';
+                badge.className = 'text-[10px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full font-semibold';
 
-                    pendingDeploymentPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.78);
-                    document.getElementById('deploy-photo-preview').src = pendingDeploymentPhotoDataUrl;
-                    document.getElementById('deploy-photo-filename').textContent = file.name || 'staged_tools.jpg';
-                    document.getElementById('deploy-photo-placeholder').classList.add('hidden');
-                    document.getElementById('deploy-photo-preview-wrap').classList.remove('hidden');
-
-                    const badge = document.getElementById('deploy-photo-badge');
-                    badge.textContent = 'Photo Verified';
-                    badge.className = 'text-[10px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full font-semibold';
-
-                    const dropzone = document.getElementById('deploy-photo-dropzone');
-                    dropzone.classList.remove('border-rose-500', 'border-slate-700');
-                    dropzone.classList.add('border-emerald-500/60');
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
+                const dropzone = document.getElementById('deploy-photo-dropzone');
+                dropzone.classList.remove('border-rose-500', 'border-slate-700');
+                dropzone.classList.add('border-emerald-500/60');
+            });
         }
 
         function clearDeploymentPhoto(event) {
@@ -1959,8 +2136,13 @@
                 manifestSummary = dispatchedTools.map(t => t.name).join(', ');
             }
 
+            if (dispatchedTools.length === 0) {
+                showToast('No operational tools available in the selected package.', 'error');
+                return;
+            }
+
             const totalUnits = dispatchedTools.reduce((sum, t) => sum + (parseInt(t.qty, 10) || 1), 0);
-            const dispatchId = `DEP-${new Date().getFullYear()}-${String(deployments.length + 1).padStart(3, '0')}`;
+            const dispatchId = getNextDispatchId();
 
             deployments.unshift({
                 id: dispatchId,
@@ -1988,68 +2170,133 @@
 
         function renderDeploymentHistory() {
             const container = document.getElementById('deployment-history-container');
+            const badge = document.getElementById('active-deploy-badge');
+            if (badge) badge.textContent = `${deployments.length} Active Site(s)`;
             if (!container) return;
 
-            container.innerHTML = deployments.map(dep => {
-                const isActive = dep.status === 'Active On-Site';
-                return `
-                    <div class="bg-[#040D21] border border-slate-800 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="space-y-1">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <h4 class="text-sm font-bold text-white">${dep.siteName}</h4>
-                                <span class="text-[10px] font-mono text-[#38BDF8] bg-[#0095FF]/15 px-2 py-0.5 rounded border border-[#0095FF]/30">${dep.id}</span>
-                                <span class="${isActive ? 'bg-amber-500/15 text-amber-300 border-amber-500/35' : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'} border text-[10px] font-semibold px-2.5 py-0.5 rounded-full">
-                                    ${dep.status}
-                                </span>
-                            </div>
-                            <p class="text-xs text-slate-400">Crew Lead: <span class="text-slate-200 font-medium">${dep.crewLead}</span> • Date: ${dep.date} • Units: ${dep.totalUnits}</p>
-                            <p class="text-[11px] text-slate-400 truncate max-w-xl">Manifest: ${dep.manifestSummary}</p>
+            if (deployments.length === 0) {
+                container.innerHTML = `<div class="p-6 text-center text-slate-400 text-xs bg-[#040D21] rounded-xl border border-slate-800">No active job site deployments. All returned sites have been automatically cleared and archived in Reports.</div>`;
+                return;
+            }
+
+            container.innerHTML = deployments.map(dep => `
+                <div class="bg-[#040D21] border border-slate-800 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h4 class="text-sm font-bold text-white">${escHtml(dep.siteName)}</h4>
+                            <span class="text-[10px] font-mono text-[#38BDF8] bg-[#0095FF]/15 px-2 py-0.5 rounded border border-[#0095FF]/30">${escHtml(dep.id)}</span>
+                            <span class="bg-amber-500/15 text-amber-300 border-amber-500/35 border text-[10px] font-semibold px-2.5 py-0.5 rounded-full">
+                                ${escHtml(dep.status)}
+                            </span>
                         </div>
-                        <div class="flex flex-wrap items-center gap-2 self-start sm:self-center">
-                            ${dep.photo ? `
-                                <button onclick="openDeployPhotoViewer('${dep.siteName} (${dep.id})', 'Crew Lead: ${dep.crewLead} • ${dep.date}', '${dep.photo}')" class="bg-[#0095FF]/15 hover:bg-[#0095FF]/25 text-[#38BDF8] border border-[#0095FF]/35 text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5">
-                                    <i class="fa-solid fa-image"></i> Staging Photo
-                                </button>
-                            ` : ''}
-                            ${isActive ? `
-                                <button onclick="openReturnAuditModal('${dep.id}')" class="bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5">
-                                    <i class="fa-solid fa-box-archive"></i> Mark Returned to Depot
-                                </button>
-                            ` : ''}
-                        </div>
+                        <p class="text-xs text-slate-400">Crew Lead: <span class="text-slate-200 font-medium">${escHtml(dep.crewLead)}</span> • Date: ${escHtml(dep.date)} • Units: ${dep.totalUnits}</p>
+                        <p class="text-[11px] text-slate-400 truncate max-w-xl">Manifest: ${escHtml(dep.manifestSummary)}</p>
                     </div>
-                `;
-            }).join('');
+                    <div class="flex flex-wrap items-center gap-2 self-start sm:self-center">
+                        ${dep.photo ? `
+                            <button onclick="openPhotoViewer('${escAttr(dep.siteName)} (${escAttr(dep.id)}) — Dispatch Photo', 'Crew Lead: ${escAttr(dep.crewLead)} • ${escAttr(dep.date)}', '${escAttr(dep.photo)}')" class="bg-[#0095FF]/15 hover:bg-[#0095FF]/25 text-[#38BDF8] border border-[#0095FF]/35 text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-image"></i> Staging Photo
+                            </button>
+                        ` : ''}
+                        <button onclick="openReturnAuditModal('${escAttr(dep.id)}')" class="bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-box-archive"></i> Mark Returned to Depot
+                        </button>
+                    </div>
+                </div>
+            `).join('');
         }
 
-        function openDeployPhotoViewer(title, meta, imgUrl) {
+        function openPhotoViewer(title, meta, imgUrl) {
             document.getElementById('viewer-deploy-title').textContent = title;
             document.getElementById('viewer-deploy-meta').textContent = meta;
             document.getElementById('viewer-deploy-img').src = imgUrl;
+            const dl = document.getElementById('viewer-deploy-download');
+            if (dl) {
+                dl.href = imgUrl;
+                dl.download = `${title.replace(/[^a-z0-9]/gi, '_')}.jpg`;
+            }
             document.getElementById('deploy-photo-viewer-modal').classList.remove('hidden');
         }
 
-        // --- TAILBOARD RETURN AUDIT (AUTOMATICALLY FLAGS MISSING ITEMS) ---
+        // --- TAILBOARD RETURN AUDIT (MANDATORY RETURN PHOTO PROOF + AUTOMATIC JOBSITE CLEARANCE) ---
+        function previewReturnPhoto(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            compressImageFile(file, dataUrl => {
+                pendingReturnPhotoDataUrl = dataUrl;
+                document.getElementById('return-photo-preview').src = dataUrl;
+                document.getElementById('return-photo-filename').textContent = file.name || 'return_proof.jpg';
+                document.getElementById('return-photo-placeholder').classList.add('hidden');
+                document.getElementById('return-photo-preview-wrap').classList.remove('hidden');
+
+                const badge = document.getElementById('return-photo-badge');
+                badge.textContent = 'Return Proof Verified';
+                badge.className = 'text-[10px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full font-semibold';
+
+                const dropzone = document.getElementById('return-photo-dropzone');
+                dropzone.classList.remove('border-rose-500', 'border-slate-700');
+                dropzone.classList.add('border-emerald-500/60');
+            });
+        }
+
+        function clearReturnPhoto(event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            pendingReturnPhotoDataUrl = null;
+            const input = document.getElementById('return-photo-input');
+            if (input) input.value = '';
+            document.getElementById('return-photo-preview').src = '';
+            document.getElementById('return-photo-preview-wrap').classList.add('hidden');
+            document.getElementById('return-photo-placeholder').classList.remove('hidden');
+
+            const badge = document.getElementById('return-photo-badge');
+            badge.textContent = 'Required';
+            badge.className = 'text-[10px] bg-rose-500/15 text-rose-400 border border-rose-500/30 px-2 py-0.5 rounded-full font-semibold';
+
+            const dropzone = document.getElementById('return-photo-dropzone');
+            dropzone.classList.remove('border-emerald-500/60');
+            dropzone.classList.add('border-slate-700');
+        }
+
+        function toggleReturnItemLabel(checkbox) {
+            const labelSpan = checkbox.closest('label')?.querySelector('.return-status-pill');
+            if (!labelSpan) return;
+            if (checkbox.checked) {
+                labelSpan.textContent = 'Accounted';
+                labelSpan.className = 'return-status-pill text-[10px] text-emerald-400 font-semibold';
+            } else {
+                labelSpan.textContent = 'Missing';
+                labelSpan.className = 'return-status-pill text-[10px] text-purple-300 font-bold';
+            }
+        }
+
         function openReturnAuditModal(deploymentId) {
             const dep = deployments.find(d => d.id === deploymentId);
             if (!dep) return;
             activeReturnDeploymentId = deploymentId;
-            document.getElementById('return-audit-subtitle').textContent = `${dep.siteName} • Crew Lead: ${dep.crewLead}`;
+            clearReturnPhoto();
+            document.getElementById('return-audit-subtitle').textContent = `${dep.siteName} (${dep.id}) • Crew Lead: ${dep.crewLead}`;
 
             const depTools = tools.filter(t => (dep.toolIds || []).includes(t.id));
             const container = document.getElementById('return-checklist-container');
-            container.innerHTML = depTools.map(t => `
-                <label class="p-3 flex items-center justify-between cursor-pointer hover:bg-[#071430]">
-                    <div class="flex items-center gap-2.5">
-                        <input type="checkbox" name="return-verified-tool" value="${t.id}" checked class="rounded text-emerald-500 focus:ring-emerald-500 bg-[#040D21] border-slate-700">
-                        <div>
-                            <p class="text-xs font-semibold text-slate-100">[${t.category}] ${t.name}</p>
-                            <p class="text-[10px] text-slate-400">Qty: ${t.qty} • ${t.set}</p>
+            if (depTools.length === 0) {
+                container.innerHTML = `<div class="p-4 text-center text-xs text-slate-400">All line items in this manifest are ready for return proof capture.</div>`;
+            } else {
+                container.innerHTML = depTools.map(t => `
+                    <label class="p-3 flex items-center justify-between cursor-pointer hover:bg-[#071430]">
+                        <div class="flex items-center gap-2.5">
+                            <input type="checkbox" name="return-verified-tool" value="${escAttr(t.id)}" checked onchange="toggleReturnItemLabel(this)" class="rounded text-emerald-500 focus:ring-emerald-500 bg-[#040D21] border-slate-700">
+                            <div>
+                                <p class="text-xs font-semibold text-slate-100">[${escHtml(t.category)}] ${escHtml(t.name)}</p>
+                                <p class="text-[10px] text-slate-400">Qty: ${t.qty} • ${escHtml(t.set)}</p>
+                            </div>
                         </div>
-                    </div>
-                    <span class="text-[10px] text-emerald-400 font-semibold">Accounted</span>
-                </label>
-            `).join('');
+                        <span class="return-status-pill text-[10px] text-emerald-400 font-semibold">Accounted</span>
+                    </label>
+                `).join('');
+            }
 
             document.getElementById('return-audit-modal').classList.remove('hidden');
         }
@@ -2057,17 +2304,44 @@
         function closeReturnAuditModal() {
             document.getElementById('return-audit-modal').classList.add('hidden');
             activeReturnDeploymentId = null;
+            clearReturnPhoto();
         }
 
         function confirmReturnAudit() {
-            const dep = deployments.find(d => d.id === activeReturnDeploymentId);
-            if (!dep) return;
+            const depIndex = deployments.findIndex(d => d.id === activeReturnDeploymentId);
+            if (depIndex === -1) return;
 
+            if (!pendingReturnPhotoDataUrl) {
+                const dropzone = document.getElementById('return-photo-dropzone');
+                dropzone.classList.remove('border-slate-700');
+                dropzone.classList.add('border-rose-500');
+                dropzone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                const badge = document.getElementById('return-photo-badge');
+                badge.textContent = 'Return Photo Proof Required!';
+                badge.className = 'text-[10px] bg-rose-500 text-white px-2.5 py-0.5 rounded-full font-bold animate-pulse';
+                showToast('Please capture or upload a Tailboard Return Photo Proof before completing return.', 'error');
+                return;
+            }
+
+            const dep = deployments[depIndex];
+            const validDepTools = tools.filter(t => (dep.toolIds || []).includes(t.id));
             const checkedIds = Array.from(document.querySelectorAll('input[name="return-verified-tool"]:checked')).map(cb => cb.value);
-            const missingIds = (dep.toolIds || []).filter(id => !checkedIds.includes(id));
+            const missingIds = validDepTools.map(t => t.id).filter(id => !checkedIds.includes(id));
             const today = new Date().toISOString().slice(0, 10);
 
-            dep.status = 'Returned to Depot';
+            checkedIds.forEach(retId => {
+                const tool = tools.find(t => t.id === retId);
+                if (tool) {
+                    tool.timeline = tool.timeline || [];
+                    tool.timeline.unshift({
+                        date: today,
+                        status: 'Operational',
+                        note: `Verified returned from ${dep.siteName} (${dep.id}) by ${dep.crewLead}`,
+                        photo: pendingReturnPhotoDataUrl
+                    });
+                }
+            });
 
             if (missingIds.length > 0) {
                 missingIds.forEach(mId => {
@@ -2078,10 +2352,11 @@
                         tool.timeline.unshift({
                             date: today,
                             status: 'Missing',
-                            note: `Unaccounted during return audit from ${dep.siteName} (${dep.crewLead})`
+                            note: `Unaccounted during tailboard return audit from ${dep.siteName} (${dep.crewLead})`,
+                            photo: pendingReturnPhotoDataUrl
                         });
                         missingRecords.unshift({
-                            id: 'MIS-' + Date.now() + Math.floor(Math.random() * 99),
+                            id: 'MIS-' + Date.now() + Math.floor(Math.random() * 999),
                             toolId: tool.id,
                             toolName: tool.name,
                             category: tool.category,
@@ -2090,55 +2365,125 @@
                             site: dep.siteName,
                             crew: dep.crewLead,
                             gapAction: 'Search Ongoing - Hold',
-                            notes: `Missing upon return from ${dep.id}`,
+                            notes: `Missing upon tailboard return from ${dep.id} (Return proof photo attached)`,
+                            photo: pendingReturnPhotoDataUrl,
                             date: today
                         });
                     }
                 });
-                showToast(`Return logged with ${missingIds.length} missing tool alert(s)!`, 'warning');
-            } else {
-                showToast(`100% of tools verified & returned from ${dep.siteName}`, 'success');
             }
+
+            const totalTracked = validDepTools.length;
+            const auditSummary = missingIds.length > 0
+                ? `${checkedIds.length}/${totalTracked} returned (${missingIds.length} missing logged)`
+                : `100% of tools (${checkedIds.length}/${totalTracked}) verified returned`;
+
+            returnedArchive.unshift({
+                id: dep.id,
+                siteName: dep.siteName,
+                crewLead: dep.crewLead,
+                issuedBy: dep.issuedBy || 'Admin User',
+                dispatchDate: dep.date,
+                returnedDate: today,
+                packageType: dep.packageType,
+                manifestSummary: dep.manifestSummary,
+                totalUnits: dep.totalUnits,
+                auditSummary,
+                dispatchPhoto: dep.photo || '',
+                returnPhoto: pendingReturnPhotoDataUrl
+            });
+
+            // Automatically delete returned deployment & jobsite from active lists
+            deployments.splice(depIndex, 1);
 
             saveAllState();
             updateDashboard();
             renderDeploymentHistory();
             renderToolsList();
+            renderReports();
             closeReturnAuditModal();
+
+            if (missingIds.length > 0) {
+                showToast(`Jobsite "${dep.siteName}" cleared! Return proof saved & ${missingIds.length} missing item(s) flagged.`, 'warning');
+            } else {
+                showToast(`Jobsite "${dep.siteName}" cleared! 100% tools returned & photo proof archived.`, 'success');
+            }
         }
 
         // --- REPORTS, CHARTS & PROCUREMENT ---
         function renderReports() {
-            // KPIs
-            const activeSites = deployments.filter(d => d.status === 'Active On-Site').length;
             const totalDispatched = deployments.reduce((s, d) => s + (parseInt(d.totalUnits, 10) || 0), 0);
-            document.getElementById('rep-total-dispatches').textContent = deployments.length;
-            document.getElementById('rep-active-sites').textContent = activeSites;
+            document.getElementById('rep-active-sites').textContent = deployments.length;
             document.getElementById('rep-dispatched-tools').textContent = totalDispatched;
+            document.getElementById('rep-returned-count').textContent = returnedArchive.length;
 
-            // Deployment Table
+            // Active Job Sites Table
             const depBody = document.getElementById('deployment-report-table-body');
-            depBody.innerHTML = deployments.map(d => `
-                <tr class="hover:bg-[#0B1D42]/50 transition">
-                    <td class="p-3.5">
-                        <p class="font-bold text-slate-100">${d.siteName}</p>
-                        <p class="text-[10px] font-mono text-[#38BDF8]">${d.id}</p>
-                    </td>
-                    <td class="p-3.5">
-                        <p class="font-semibold text-slate-200">${d.crewLead}</p>
-                        <p class="text-[10px] text-slate-400">Issued by: ${d.issuedBy || 'Admin'}</p>
-                    </td>
-                    <td class="p-3.5 text-slate-300"><i class="fa-regular fa-calendar mr-1 text-slate-500"></i>${d.date}</td>
-                    <td class="p-3.5"><span class="bg-[#0095FF]/15 text-[#38BDF8] border border-[#0095FF]/35 px-2.5 py-1 rounded-md text-[10px] font-bold">${d.packageType}</span></td>
-                    <td class="p-3.5 text-slate-400 max-w-xs truncate">${d.manifestSummary}</td>
-                    <td class="p-3.5 text-center font-bold text-white">${d.totalUnits}</td>
-                    <td class="p-3.5 text-right">
-                        <span class="${d.status === 'Active On-Site' ? 'text-amber-300 bg-amber-500/15 border-amber-500/35' : 'text-emerald-300 bg-emerald-500/15 border-emerald-500/35'} border px-2.5 py-0.5 rounded-full text-[10px] font-semibold">
-                            ${d.status}
-                        </span>
-                    </td>
-                </tr>
-            `).join('');
+            if (deployments.length === 0) {
+                depBody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-500 text-xs">No active job sites currently deployed. Completed returns are archived below.</td></tr>`;
+            } else {
+                depBody.innerHTML = deployments.map(d => `
+                    <tr class="hover:bg-[#0B1D42]/50 transition">
+                        <td class="p-3.5">
+                            <p class="font-bold text-slate-100">${escHtml(d.siteName)}</p>
+                            <p class="text-[10px] font-mono text-[#38BDF8]">${escHtml(d.id)}</p>
+                        </td>
+                        <td class="p-3.5">
+                            <p class="font-semibold text-slate-200">${escHtml(d.crewLead)}</p>
+                            <p class="text-[10px] text-slate-400">Issued by: ${escHtml(d.issuedBy || 'Admin')}</p>
+                        </td>
+                        <td class="p-3.5 text-slate-300"><i class="fa-regular fa-calendar mr-1 text-slate-500"></i>${escHtml(d.date)}</td>
+                        <td class="p-3.5"><span class="bg-[#0095FF]/15 text-[#38BDF8] border border-[#0095FF]/35 px-2.5 py-1 rounded-md text-[10px] font-bold">${escHtml(d.packageType)}</span></td>
+                        <td class="p-3.5">
+                            ${d.photo ? `
+                                <button onclick="openPhotoViewer('${escAttr(d.siteName)} (${escAttr(d.id)}) — Dispatch Photo', '${escAttr(d.crewLead)} • ${escAttr(d.date)}', '${escAttr(d.photo)}')" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#38BDF8] hover:text-white bg-[#0095FF]/15 border border-[#0095FF]/30 px-2.5 py-1 rounded-lg">
+                                    <i class="fa-solid fa-image"></i> View Proof
+                                </button>
+                            ` : `<span class="text-[10px] text-slate-500">No photo</span>`}
+                        </td>
+                        <td class="p-3.5 text-center font-bold text-white">${d.totalUnits}</td>
+                        <td class="p-3.5 text-right">
+                            <button onclick="openReturnAuditModal('${escAttr(d.id)}')" class="bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 px-2.5 py-1 rounded-lg text-[10px] font-semibold">
+                                Return & Clear
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            // Returned Archive Table with Dispatch & Return Photo Proofs
+            const retBody = document.getElementById('returned-archive-table-body');
+            if (returnedArchive.length === 0) {
+                retBody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-500 text-xs">No completed site returns archived yet.</td></tr>`;
+            } else {
+                retBody.innerHTML = returnedArchive.map(r => `
+                    <tr class="hover:bg-[#0B1D42]/50 transition">
+                        <td class="p-3">
+                            <p class="font-bold text-slate-100">${escHtml(r.siteName)}</p>
+                            <p class="text-[10px] font-mono text-emerald-400">${escHtml(r.id)} • ${escHtml(r.packageType)}</p>
+                        </td>
+                        <td class="p-3">
+                            <p class="font-semibold text-slate-200">${escHtml(r.crewLead)}</p>
+                            <p class="text-[10px] text-slate-400">Out: ${escHtml(r.dispatchDate)} → In: ${escHtml(r.returnedDate)}</p>
+                        </td>
+                        <td class="p-3 text-slate-300">${escHtml(r.auditSummary)}</td>
+                        <td class="p-3 text-center">
+                            ${r.dispatchPhoto ? `
+                                <button onclick="openPhotoViewer('${escAttr(r.siteName)} (${escAttr(r.id)}) — Dispatch Proof', 'Out: ${escAttr(r.dispatchDate)} • ${escAttr(r.crewLead)}', '${escAttr(r.dispatchPhoto)}')" class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#38BDF8] hover:underline">
+                                    <i class="fa-solid fa-image"></i> Dispatch
+                                </button>
+                            ` : '<span class="text-[10px] text-slate-500">N/A</span>'}
+                        </td>
+                        <td class="p-3 text-center">
+                            ${r.returnPhoto ? `
+                                <button onclick="openPhotoViewer('${escAttr(r.siteName)} (${escAttr(r.id)}) — Return Proof', 'Returned: ${escAttr(r.returnedDate)} • ${escAttr(r.auditSummary)}', '${escAttr(r.returnPhoto)}')" class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-400 hover:underline">
+                                    <i class="fa-solid fa-camera-rotate"></i> Return Proof
+                                </button>
+                            ` : '<span class="text-[10px] text-slate-500">N/A</span>'}
+                        </td>
+                    </tr>
+                `).join('');
+            }
 
             // Missing Report Table
             const misBody = document.getElementById('missing-report-table-body');
@@ -2148,18 +2493,21 @@
                 misBody.innerHTML = missingRecords.map(r => `
                     <tr class="hover:bg-[#0B1D42]/50 transition">
                         <td class="p-3">
-                            <p class="font-semibold text-slate-200">[${r.category}] ${r.toolName}</p>
-                            <p class="text-[10px] text-slate-400">${r.set} • Logged ${r.date}</p>
+                            <p class="font-semibold text-slate-200">[${escHtml(r.category)}] ${escHtml(r.toolName)}</p>
+                            <p class="text-[10px] text-slate-400">${escHtml(r.set)} • Logged ${escHtml(r.date)}</p>
                         </td>
                         <td class="p-3 text-center font-bold text-purple-400">${r.qty}</td>
                         <td class="p-3">
-                            <p class="text-slate-200 font-medium">${r.site}</p>
-                            <p class="text-[10px] text-slate-400">${r.crew}</p>
+                            <p class="text-slate-200 font-medium">${escHtml(r.site)}</p>
+                            <p class="text-[10px] text-slate-400">${escHtml(r.crew)}</p>
                         </td>
-                        <td class="p-3 text-slate-400 max-w-xs">${r.notes}</td>
+                        <td class="p-3 text-slate-400 max-w-xs">
+                            <p>${escHtml(r.notes)}</p>
+                            ${r.photo ? `<button onclick="openPhotoViewer('${escAttr(r.toolName)} — Missing Proof', '${escAttr(r.site)} • ${escAttr(r.date)}', '${escAttr(r.photo)}')" class="mt-1 inline-flex items-center gap-1 text-[10px] text-[#38BDF8] hover:underline font-semibold"><i class="fa-solid fa-camera"></i> View Proof</button>` : ''}
+                        </td>
                         <td class="p-3 text-right space-x-2">
-                            <button onclick="resolveMissingRecord('${r.id}')" class="text-emerald-400 hover:text-emerald-300 font-semibold">Found</button>
-                            <button onclick="queueMissingToBuyList('${r.id}')" class="text-[#38BDF8] hover:text-white font-semibold">+ Reorder</button>
+                            <button onclick="resolveMissingRecord('${escAttr(r.id)}')" class="text-emerald-400 hover:text-emerald-300 font-semibold">Found</button>
+                            <button onclick="queueMissingToBuyList('${escAttr(r.id)}')" class="text-[#38BDF8] hover:text-white font-semibold">+ Reorder</button>
                         </td>
                     </tr>
                 `).join('');
@@ -2172,11 +2520,11 @@
             } else {
                 buyBody.innerHTML = buyList.map(item => `
                     <tr class="hover:bg-[#0B1D42]/50 transition">
-                        <td class="p-3 font-semibold text-slate-200">${item.name}</td>
+                        <td class="p-3 font-semibold text-slate-200">${escHtml(item.name)}</td>
                         <td class="p-3 text-center font-bold text-[#38BDF8]">${item.qty}</td>
-                        <td class="p-3 text-slate-400">${item.reason}</td>
+                        <td class="p-3 text-slate-400">${escHtml(item.reason)}</td>
                         <td class="p-3 text-right">
-                            <button onclick="removeBuyItem('${item.id}')" class="text-rose-400 hover:text-rose-300 font-semibold">Remove</button>
+                            <button onclick="removeBuyItem('${escAttr(item.id)}')" class="text-rose-400 hover:text-rose-300 font-semibold">Remove</button>
                         </td>
                     </tr>
                 `).join('');
@@ -2257,7 +2605,7 @@
             }
         }
 
-        // --- EXCEL & CSV EXPORT / IMPORT ---
+        // --- EXCEL & CSV EXPORT / IMPORT (INCLUDES PHOTO PROOFS & RETURN ARCHIVE) ---
         function exportToolsToExcel() {
             if (typeof XLSX === 'undefined') {
                 showToast('Spreadsheet engine still loading, please retry.', 'warning');
@@ -2269,7 +2617,9 @@
                 ToolName: t.name,
                 Set: t.set,
                 Quantity: t.qty,
-                Status: t.status
+                Status: t.status,
+                LatestLog: (t.timeline && t.timeline[0]) ? t.timeline[0].note : '',
+                HasPhotoProof: (t.timeline && t.timeline.some(e => e.photo)) ? 'Yes (Saved in App)' : 'No'
             }));
             const ws = XLSX.utils.json_to_sheet(rows);
             const wb = XLSX.utils.book_new();
@@ -2298,10 +2648,10 @@
                     const rows = XLSX.utils.sheet_to_json(sheet);
                     const today = new Date().toISOString().slice(0, 10);
                     let imported = 0;
-                    rows.forEach(r => {
+                    rows.forEach((r, idx) => {
                         if (r.ToolName || r.Name) {
                             tools.unshift({
-                                id: 'T-' + Math.floor(100 + Math.random() * 900),
+                                id: 'T-' + (Date.now() + idx).toString().slice(-6),
                                 category: r.Category || 'Handtools',
                                 name: r.ToolName || r.Name,
                                 set: r.Set || 'Unassigned',
@@ -2324,22 +2674,65 @@
         }
 
         function exportDeploymentReportExcel() {
-            if (typeof XLSX === 'undefined') return;
-            const rows = deployments.map(d => ({
+            if (typeof XLSX === 'undefined') {
+                showToast('Spreadsheet engine still loading, please retry.', 'warning');
+                return;
+            }
+            const wb = XLSX.utils.book_new();
+
+            // Sheet 1: Active Job Sites
+            const activeRows = deployments.map(d => ({
                 DispatchID: d.id,
                 JobSite: d.siteName,
                 CrewLead: d.crewLead,
-                Date: d.date,
+                IssuedBy: d.issuedBy || 'Admin User',
+                DispatchDate: d.date,
                 PackageType: d.packageType,
                 TotalUnits: d.totalUnits,
                 Status: d.status,
+                DispatchPhotoProof: d.photo ? 'Verified Photo Attached' : 'None',
+                DispatchPhotoData: d.photo ? d.photo.slice(0, 32000) : '',
                 Manifest: d.manifestSummary
             }));
-            const ws = XLSX.utils.json_to_sheet(rows);
-            const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, 'Deployments');
-            XLSX.writeFile(wb, `EPHEMERIS_Deployments_${new Date().toISOString().slice(0, 10)}.xlsx`);
-            showToast('Deployment report exported to Excel', 'success');
+            const wsActive = XLSX.utils.json_to_sheet(activeRows.length ? activeRows : [{ Info: 'No active job sites currently deployed' }]);
+            XLSX.utils.book_append_sheet(wb, wsActive, 'Active_Sites');
+
+            // Sheet 2: Completed Returns & Photo Proofs
+            const returnedRows = returnedArchive.map(r => ({
+                DispatchID: r.id,
+                JobSite: r.siteName,
+                CrewLead: r.crewLead,
+                DispatchDate: r.dispatchDate,
+                ReturnedDate: r.returnedDate,
+                PackageType: r.packageType,
+                TotalUnits: r.totalUnits,
+                ReturnAuditSummary: r.auditSummary,
+                DispatchPhotoStatus: r.dispatchPhoto ? 'Verified Dispatch Photo' : 'None',
+                ReturnPhotoProofStatus: r.returnPhoto ? 'Verified Tailboard Return Photo' : 'None',
+                ReturnPhotoData: r.returnPhoto ? r.returnPhoto.slice(0, 32000) : '',
+                Manifest: r.manifestSummary
+            }));
+            const wsReturned = XLSX.utils.json_to_sheet(returnedRows.length ? returnedRows : [{ Info: 'No completed returns archived yet' }]);
+            XLSX.utils.book_append_sheet(wb, wsReturned, 'Returned_Proofs');
+
+            // Sheet 3: Missing Tools Audit
+            const missingRows = missingRecords.map(m => ({
+                RecordID: m.id,
+                ToolName: m.toolName,
+                Category: m.category,
+                Set: m.set,
+                MissingQty: m.qty,
+                LastSite: m.site,
+                CrewLead: m.crew,
+                DateLogged: m.date,
+                Notes: m.notes,
+                PhotoProofStatus: m.photo ? 'Photo Proof Attached' : 'None'
+            }));
+            const wsMissing = XLSX.utils.json_to_sheet(missingRows.length ? missingRows : [{ Info: 'No missing tools logged' }]);
+            XLSX.utils.book_append_sheet(wb, wsMissing, 'Missing_Tools');
+
+            XLSX.writeFile(wb, `EPHEMERIS_Deployments_And_Return_Proofs_${new Date().toISOString().slice(0, 10)}.xlsx`);
+            showToast('Exported Active Sites, Return Photo Proofs & Missing Audit to Excel!', 'success');
         }
 
         function exportBuyList() {
@@ -2355,7 +2748,7 @@
 
         // --- BOOTSTRAP APP ON LOAD ---
         window.addEventListener('DOMContentLoaded', () => {
-            const savedUser = JSON.parse(localStorage.getItem(STORAGE_KEYS.USER) || 'null');
+            const savedUser = loadJsonSafe(STORAGE_KEYS.USER, null);
             if (savedUser) {
                 document.getElementById('user-display-name').textContent = savedUser.displayName;
                 document.getElementById('user-display-role').textContent = savedUser.roleText;
@@ -2370,3 +2763,4 @@
     </script>
 </body>
 </html>
+```
